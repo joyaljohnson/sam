@@ -24,13 +24,14 @@ version updates.
 
 ## Live site (GitHub Pages)
 
-Published from the `gh-pages` branch at https://joyaljohnson.github.io/sam/
+Live at https://joyaljohnson.github.io/sam/ — deployed by the GitHub Actions
+workflow in `.github/workflows/pages.yml` on every push to `main`.
 
 Each version's `og:image` already points at
 `https://joyaljohnson.github.io/sam/shared/og.jpg`, so WhatsApp can show the
 preview. If you move to another domain, update `og:image` and `og:url`.
 
-To republish after changes: `git push origin main:gh-pages`
+To republish after changes, just push to `main`.
 
 `og.jpg` was made with macOS `sips` from `hero.jpg`:
 
