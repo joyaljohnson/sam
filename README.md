@@ -22,12 +22,15 @@ v1-dappled/  v2-darkroom/  v3-families/  v4-thread/  v5-candle/
 Change a date, time, venue or link once in `shared/invite.js` and every
 version updates.
 
-## Before sharing on WhatsApp
+## Live site (GitHub Pages)
 
-WhatsApp only shows the preview image if `og:image` is an **absolute** URL.
-After deploying, replace `../shared/og.jpg` in the chosen version's
-`index.html` with the full address, e.g.
-`https://your-domain.com/shared/og.jpg`.
+Published from the `gh-pages` branch at https://joyaljohnson.github.io/sam/
+
+Each version's `og:image` already points at
+`https://joyaljohnson.github.io/sam/shared/og.jpg`, so WhatsApp can show the
+preview. If you move to another domain, update `og:image` and `og:url`.
+
+To republish after changes: `git push origin main:gh-pages`
 
 `og.jpg` was made with macOS `sips` from `hero.jpg`:
 
