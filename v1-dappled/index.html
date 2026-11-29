@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel &amp; Christeena · 10 January 2027</title>
+<meta name="description" content="Holy Matrimony · Sunday 10 January 2027 · Bengaluru">
+<meta property="og:title" content="Samuel &amp; Christeena">
+<meta property="og:description" content="Holy Matrimony · Sunday 10 January 2027 · Bengaluru">
+<!-- WhatsApp needs an absolute URL here once deployed, e.g. https://your-domain/shared/og.jpg -->
+<meta property="og:image" content="../shared/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2A1E14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="../shared/hero.jpg" fetchpriority="high">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/base.css">
+<script>document.documentElement.classList.add("fx");</script>
+<style>
+/* ================= V1 · Dappled Light ================= */
+body{background:#0b0704}
+
+/* ---------- Fixed stage: photo + light layers ---------- */
+.stage{z-index:0;overflow:hidden;background:#0b0704}
+.stage > *{position:absolute;inset:0}
+.tilt,.zoom{will-change:transform}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 64%}
+.leaves{inset:-20%!important;pointer-events:none}
+.leaf{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;mix-blend-mode:multiply;will-change:transform}
+.sun{
+  inset:auto!important;left:-30%;top:-30%;width:170%;height:150%;
+  background:radial-gradient(ellipse 60% 55% at 18% 14%, rgba(255,200,120,.38), rgba(255,190,110,.16) 45%, rgba(255,180,100,0) 72%);
+  mix-blend-mode:screen;transform-origin:0 0;
+}
+.glimmer{inset:auto!important;left:-40%;top:-30%;width:120%;height:90%;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,205,130,.32), rgba(255,190,110,0) 100%);mix-blend-mode:screen}
+.dark{background:#0b0704;opacity:.25}
+.golden{background:rgba(201,162,83,.15);mix-blend-mode:overlay;opacity:0}
+.fx .dark{opacity:.85}
+.fx .sun{opacity:0}
+.fx .leaves{opacity:0}
+
+/* ---------- Text panes ---------- */
+.panes{position:relative;z-index:2}
+.pane{position:relative;padding:12svh 28px 14svh;color:var(--cream)}
+.pane-inner{position:relative;max-width:22rem}
+/* scrim behind each section only (spans the full column) */
+.pane{isolation:isolate}
+.pane::before{
+  content:"";position:absolute;z-index:-2;left:0;right:0;
+  top:0;bottom:-16svh;pointer-events:none;
+  background:linear-gradient(180deg, rgba(26,18,11,.78) 0%, rgba(26,18,11,.72) 62%, rgba(26,18,11,0) 100%);
+}
+.pool{
+  position:absolute;z-index:-1;left:-30%;top:-18%;width:150%;height:125%;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(236,196,120,.30), rgba(201,162,83,.12) 55%, rgba(201,162,83,0) 100%);
+  mix-blend-mode:screen;filter:blur(14px);
+}
+.fx .pane{
+  position:fixed;top:0;left:var(--col-left);right:var(--col-left);
+  padding:calc(env(safe-area-inset-top) + 7svh) 28px 0;
+  visibility:hidden;opacity:0;
+}
+.fx .pane .pool{opacity:0}
+
+.kicker{font-family:var(--sc);font-size:.95rem;letter-spacing:.18em;color:var(--honey);text-transform:lowercase;font-variant:small-caps}
+.rule{display:block;width:44px;height:1px;background:var(--honey);opacity:.7;margin:1.1rem 0 1.15rem}
+.hosts{font-size:clamp(1.45rem, 1.2rem + 1.2vw, 1.75rem);line-height:1.25;font-weight:400;color:var(--cream)}
+.amp{font-style:italic;color:var(--honey);font-weight:300}
+.addr{font-family:var(--sc);font-size:.92rem;letter-spacing:.18em;color:var(--oat);opacity:.9;margin-top:.5rem;font-variant:small-caps;text-transform:lowercase}
+.inv{font-style:italic;font-weight:300;font-size:1.12rem;line-height:1.55;color:var(--oat);margin-top:1.15rem;max-width:19rem}
+.pane, .pane p{text-shadow:0 1px 14px rgba(10,6,3,.55)}
+
+/* names */
+.pane{container-type:inline-size}
+.name{font-size:clamp(2.4rem, 11.4cqi, 4rem);line-height:1.02;font-weight:300;letter-spacing:.005em;color:var(--cream)}
+.name.second{white-space:nowrap}
+.with{font-style:italic;font-weight:300;font-size:1.5rem;color:var(--honey);margin:.35rem 0 .3rem 2.2em}
+.parents{font-size:1.05rem;color:var(--oat);margin-top:1.2rem;padding-left:2.3rem;line-height:1.45}
+.pane-b .addr{padding-left:2.3rem;margin-top:.25rem}
+
+/* intro */
+.pane-intro{text-align:center}
+.fx .pane-intro{top:0;bottom:0;height:100svh;display:grid;place-items:center;padding:0 28px;visibility:visible;opacity:1}
+.pane-intro::before{display:none}
+.pane-intro .pane-inner{max-width:none;transform:translateY(-6svh)}
+.dawn-line{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.32em;font-size:1.15rem;color:var(--oat);opacity:.62}
+.hint{position:relative;display:block;width:1px;height:54px;margin:2.2rem auto 0;background:rgba(232,220,196,.18);overflow:hidden}
+.hint::after{content:"";position:absolute;left:0;top:0;width:1px;height:18px;background:linear-gradient(180deg, rgba(232,220,196,0), rgba(232,220,196,.85));animation:hint 2.2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes hint{0%{transform:translateY(-20px);opacity:0}30%{opacity:1}100%{transform:translateY(56px);opacity:0}}
+
+/* events */
+.ev-list{display:grid;gap:12px;margin-top:1rem}
+.ev{
+  position:relative;padding:15px 16px 14px;border-radius:14px;
+  background:rgba(42,30,20,.55);border:1px solid rgba(201,162,83,.4);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  text-shadow:none!important;
+}
+.ev p{text-shadow:none}
+.ev-name{font-size:1.5rem;font-weight:500;line-height:1.15;color:var(--cream)}
+.ev-when{display:flex;flex-wrap:wrap;gap:0 .55em;margin-top:.2rem;font-family:var(--ui);font-weight:300;font-size:.8rem;letter-spacing:.08em;color:var(--honey)}
+.ev-when span{display:inline!important}
+.ev-time::before{content:"·";margin-right:.55em;opacity:.8}
+.ev-venue{margin-top:.35rem;font-size:1.05rem;line-height:1.35;color:var(--oat)}
+.ev-actions{margin-top:.8rem;gap:.5rem;display:grid;grid-template-columns:auto auto;justify-content:start}
+.ev .btn{padding:0 .75rem;letter-spacing:.1em;font-size:.66rem;white-space:nowrap;background:rgba(26,18,11,.35)}
+.pane-c .pane-inner{max-width:none}
+
+/* ending */
+.cd{display:flex;align-items:flex-end;gap:.7rem;margin:1rem 0 0}
+.cd-unit{display:flex;flex-direction:column;align-items:flex-start}
+.cd-num{font-size:2.7rem;font-weight:300;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--cream)}
+.cd-lab{font-family:var(--ui);font-weight:300;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--honey);margin-top:.45rem}
+.cd-dot{color:var(--honey);font-size:1.6rem;line-height:1;padding-bottom:2.2rem;opacity:.8}
+.closing{font-style:italic;font-weight:300;font-size:clamp(2rem, 8.4vw, 2.6rem);line-height:1.1;margin-top:1.6rem;color:var(--cream)}
+.footer{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.18em;font-size:.95rem;color:var(--oat);margin-top:1rem;opacity:.9}
+
+/* ---------- Scroll steps (the page's length) ---------- */
+.steps{display:none}
+.fx .steps{display:block;position:relative;z-index:1;pointer-events:none}
+.step{height:100svh}
+.step-a{height:105svh}.step-b{height:105svh}.step-c{height:115svh}.step-d{height:130svh}
+
+/* no-JS / no-GSAP fallback: panes stack in normal flow */
+html:not(.fx) .pane{min-height:85svh}
+html:not(.fx) .pane-intro{display:grid;place-items:center;min-height:100svh}
+
+@media (prefers-reduced-motion:reduce){
+  .hint::after{animation:none;opacity:.6;transform:translateY(18px)}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="app">
+  <!-- Pinned photo and its light -->
+  <div class="stage col-fixed" aria-hidden="false">
+    <div class="tilt"><div class="zoom">
+      <img id="hero" src="../shared/hero.jpg" alt="Samuel and Christeena holding hands in warm golden light" width="1334" height="2000" fetchpriority="high" decoding="async">
+    </div></div>
+    <div class="leaves" aria-hidden="true">
+      <div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div>
+    </div>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="glimmer" aria-hidden="true"></div>
+    <div class="dark" aria-hidden="true"></div>
+    <div class="golden" aria-hidden="true"></div>
+  </div>
+
+  <main class="panes">
+    <section class="pane pane-intro" data-pane="intro">
+      <div class="pane-inner">
+        <h1 class="sr-only">Samuel &amp; Christeena — wedding invitation, Sunday 10 January 2027</h1>
+        <p class="dawn-line">Let there be light</p>
+        <span class="hint" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="pane pane-a" data-pane="a" aria-label="Invitation">
+      <div class="pane-inner">
+        <span class="pool" aria-hidden="true"></span>
+        <p class="ln kicker">With the blessings of God Almighty</p>
+        <span class="ln rule" aria-hidden="true"></span>
+        <p class="ln hosts">Mr. Jose Michael <span class="amp">&amp;</span> Mrs.&nbsp;Delna&nbsp;Jose</p>
+        <p class="ln addr">Erakathu House, Bangalore</p>
+        <p class="ln inv">request the pleasure of your presence at the marriage of their son</p>
+      </div>
+    </section>
+
+    <section class="pane pane-b" data-pane="b" aria-label="The couple">
+      <div class="pane-inner">
+        <span class="pool" aria-hidden="true"></span>
+        <h2 class="ln name">Samuel Jose</h2>
+        <p class="ln with">with</p>
+        <p class="ln name second">Christeena Chacko</p>
+        <p class="ln parents">d/o Mr. Chacko C V &amp; Mrs.&nbsp;Beena&nbsp;Chacko</p>
+        <p class="ln addr">Chirackal Manavalan House, Ayroor P O</p>
+      </div>
+    </section>
+
+    <section class="pane pane-c" data-pane="c" aria-label="Events">
+      <div class="pane-inner">
+        <span class="pool" aria-hidden="true"></span>
+        <h2 class="ln kicker">The celebrations</h2>
+        <div class="ev-list" id="events"></div>
+      </div>
+    </section>
+
+    <section class="pane pane-d" data-pane="d" aria-label="Countdown">
+      <div class="pane-inner">
+        <span class="pool" aria-hidden="true"></span>
+        <p class="ln kicker">Until we gather</p>
+        <div class="ln" id="cd"></div>
+        <p class="ln closing">Two hearts, one light</p>
+        <span class="ln rule" aria-hidden="true"></span>
+        <p class="ln footer">With love, the Jose family</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Invisible scroll steps that drive the story -->
+  <div class="steps" aria-hidden="true">
+    <div class="step step-intro" data-step="intro"></div>
+    <div class="step step-a" data-step="a"></div>
+    <div class="step step-b" data-step="b"></div>
+    <div class="step step-c" data-step="c"></div>
+    <div class="step step-d" data-step="d"></div>
+  </div>
+</div>
+
+<script src="../shared/invite.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  var D = INVITE, RM = Invite.reducedMotion;
+  var root = document.documentElement;
+
+  /* ---- content from shared data ---- */
+  document.getElementById("events").innerHTML = D.events.map(function (ev) {
+    return Invite.eventCard(ev, { cls: "ln" });
+  }).join("");
+  document.getElementById("cd").innerHTML = Invite.countdownHTML();
+  Invite.wire(document);
+  Invite.countdown(document.getElementById("cd"));
+  Invite.grain();
+  Invite.music();
+
+  /* ---- procedural leaf shadows (blurred inside the SVG, so the GPU only moves a bitmap) ---- */
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function leafLayer(seed, opt) {
+    var r = rng(seed), W = 600, H = 1000, out = "";
+    for (var b = 0; b < opt.branches; b++) {
+      // a branch enters from an edge and arcs inward
+      var sx = opt.from[b % opt.from.length][0] * W + (r() - .5) * 120,
+          sy = opt.from[b % opt.from.length][1] * H + (r() - .5) * 200,
+          ang = opt.dir[b % opt.dir.length] + (r() - .5) * .8,
+          len = opt.len * (0.7 + r() * .6), bend = (r() - .5) * 1.1;
+      var x = sx, y = sy, a = ang, steps = 14, seg = len / steps, d = "M" + x.toFixed(1) + " " + y.toFixed(1);
+      for (var i = 0; i < steps; i++) {
+        a += bend / steps + (r() - .5) * .18;
+        x += Math.cos(a) * seg; y += Math.sin(a) * seg;
+        d += " L" + x.toFixed(1) + " " + y.toFixed(1);
+        // leaves on alternating sides, irregular sizes and angles
+        if (i > 1 && r() < .85) {
+          var side = (i % 2 ? 1 : -1), L = opt.leaf * (0.55 + r() * .8), Wd = L * (0.32 + r() * .16);
+          var la = (a + side * (0.6 + r() * .7)) * 180 / Math.PI;
+          var droop = (r() - .5) * Wd * .8;
+          out += '<path transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + la.toFixed(1) + ')" d="M0 0 C' +
+            (L * .25).toFixed(1) + " " + (-Wd).toFixed(1) + " " + (L * .75).toFixed(1) + " " + (-Wd * .8 + droop).toFixed(1) + " " + L.toFixed(1) + " " + droop.toFixed(1) + " C" +
+            (L * .7).toFixed(1) + " " + (Wd * .7 + droop).toFixed(1) + " " + (L * .3).toFixed(1) + " " + (Wd * .9).toFixed(1) + ' 0 0Z"/>';
+        }
+      }
+      out += '<path d="' + d + '" fill="none" stroke="#000" stroke-width="' + (opt.stem * (0.7 + r() * .6)).toFixed(1) + '" stroke-linecap="round"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none">' +
+      '<filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="' + opt.blur + '"/></filter>' +
+      '<g filter="url(#b)" fill="#000">' + out + "</g></svg>";
+    return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+  }
+  var layers = [
+    { el: ".l1", seed: 11, opacity: .26, opt: { branches: 3, from: [[-.05, .05], [-.05, .45], [.2, -.05]], dir: [.5, .1, 1.2], len: 560, leaf: 105, stem: 9, blur: 28 } },
+    { el: ".l2", seed: 47, opacity: .22, opt: { branches: 3, from: [[1.05, .2], [1.05, .62], [.85, -.04]], dir: [2.7, 3.2, 2.1], len: 500, leaf: 82, stem: 6, blur: 22 } },
+    { el: ".l3", seed: 83, opacity: .18, opt: { branches: 4, from: [[-.05, .8], [.5, -.05], [1.05, .95], [.1, 1.05]], dir: [-.4, 1.6, 3.6, -1.1], len: 380, leaf: 60, stem: 4, blur: 18 } }
+  ];
+  layers.forEach(function (L) {
+    var el = document.querySelector(L.el);
+    el.style.backgroundImage = leafLayer(L.seed, L.opt);
+    el.style.opacity = RM ? .15 : L.opacity;
+  });
+
+  /* ---- framing: hands in the lower-middle third ---- */
+  var stage = document.querySelector(".stage"), img = document.getElementById("hero"),
+      tilt = document.querySelector(".tilt"), zoom = document.querySelector(".zoom");
+  var fr;
+  function doFrame() {
+    fr = Invite.frame(img, stage, function (W) { return W * .42; }, function (W, H) { return H * .7; });
+    zoom.style.transformOrigin = fr.hx + "px " + fr.hy + "px";
+    tilt.style.transformOrigin = fr.hx + "px 0px";
+  }
+  doFrame();
+
+  /* ---- no GSAP? leave everything readable in normal flow ---- */
+  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove("fx"); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  var q = function (s) { return document.querySelector(s); };
+  var panes = {}; document.querySelectorAll("[data-pane]").forEach(function (p) { panes[p.dataset.pane] = p; });
+
+  /* ---- 1 · Dawn: darkness lifts, sun grows from top-left (scrubbed) ---- */
+  if (RM) {
+    gsap.set(".dark", { opacity: .25 }); gsap.set(".sun", { opacity: 1, scale: 1 }); gsap.set(".leaves", { opacity: 1 });
+  } else {
+    gsap.set(".sun", { scale: .15 });
+    var dawn = gsap.timeline({ scrollTrigger: { trigger: '[data-step="intro"]', start: "top top", end: "bottom top", scrub: 1 } });
+    dawn.to(".dark", { opacity: .25, ease: "power1.inOut", duration: 1 }, 0)
+        .to(".sun", { opacity: 1, scale: 1, ease: "power2.out", duration: 1 }, 0)
+        .to(".leaves", { opacity: 1, ease: "power1.in", duration: .8 }, .15)
+        .to(".pane-intro", { autoAlpha: 0, y: -24, duration: .35, ease: "power1.in" }, 0);
+    // first seconds: a first glimmer at the window, the words surface, before any scroll
+    gsap.fromTo(".dawn-line", { opacity: 0, y: 8 }, { opacity: .62, y: 0, duration: 2.4, ease: "sine.out", delay: .2 });
+    gsap.fromTo(".hint", { opacity: 0 }, { opacity: 1, duration: 1.2, delay: 1.6 });
+    gsap.to(".glimmer", { opacity: 1, duration: 3, ease: "sine.inOut", delay: .1 });
+    dawn.to(".glimmer", { opacity: 0, duration: .6 }, .2);
+  }
+  if (RM) gsap.set(".pane-intro", { autoAlpha: 1 });
+
+  /* ---- 2 · Leaves sway: incommensurate periods so the loop never reads ---- */
+  var sway = [];
+  if (!RM) {
+    [[".l1", 17, 19.5, 23, 1], [".l2", 13, 15.5, 18, .8], [".l3", 11.5, 14, 16.5, .6]].forEach(function (c, i) {
+      var el = q(c[0]), k = c[4];
+      sway.push(gsap.fromTo(el, { x: -14 * k }, { x: 16 * k, duration: c[1], ease: "sine.inOut", yoyo: true, repeat: -1 }));
+      sway.push(gsap.fromTo(el, { y: 8 * k }, { y: -12 * k, duration: c[2], ease: "sine.inOut", yoyo: true, repeat: -1, delay: -i * 3 }));
+      sway.push(gsap.fromTo(el, { rotation: -1.6 * k }, { rotation: 2 * k, duration: c[3], ease: "sine.inOut", yoyo: true, repeat: -1, delay: -i * 5 }));
+      sway.push(gsap.fromTo(el, { scale: 1 }, { scale: 1.035, duration: c[2] * 1.37, ease: "sine.inOut", yoyo: true, repeat: -1 }));
+      // small gusts: now and then the light breathes through the leaves
+      var base = layers[i].opacity;
+      (function gust() {
+        gsap.delayedCall(3 + Math.random() * 7, function () {
+          gsap.to(el, { opacity: base + .03 + Math.random() * .03, duration: .8, yoyo: true, repeat: 1, ease: "sine.inOut", onComplete: gust });
+        });
+      })();
+    });
+  }
+
+  /* ---- 3 · Sections: light pool first, then lines rise ---- */
+  var current = null;
+  var pTween = null, tTween = null;
+  function show(key) {
+    if (current === key) return;
+    var prev = current; current = key;
+    if (prev && panes[prev] && (prev !== "intro" || RM)) {
+      gsap.killTweensOf(panes[prev]);
+      gsap.to(panes[prev], { autoAlpha: 0, duration: .35, ease: "power1.in" });
+    }
+    var p = panes[key];
+    if (key === "intro") { if (RM) gsap.to(p, { autoAlpha: 1, duration: .4 }); zoomOut(); gsap.to(tilt, { scale: 1, duration: 1 }); return; }
+    if (!p) return;
+    var pool = p.querySelector(".pool"), lines = p.querySelectorAll(".ln");
+    gsap.killTweensOf([p, pool, lines]);
+    gsap.set(p, { autoAlpha: 1 });
+    gsap.set(lines, { opacity: 0, y: RM ? 0 : 16 });
+    gsap.set(pool, { opacity: 0, scale: RM ? 1 : .82 });
+    var tl = gsap.timeline({ delay: prev ? .3 : 0 });
+    tl.to(pool, { opacity: 1, scale: 1, duration: RM ? .4 : 1.1, ease: "power2.out" }, 0)
+      .to(lines, { opacity: 1, y: 0, duration: .9, ease: "power2.out", stagger: .12 }, RM ? .1 : .35);
+    if (key === "b") zoomIn(); else zoomOut();
+    tiltFor(p);
+  }
+  function zoomIn() { if (!RM) gsap.to(zoom, { scale: 1.04, duration: 9, ease: "sine.out", overwrite: true }); }
+  function zoomOut() { if (!RM) gsap.to(zoom, { scale: 1, duration: 2.2, ease: "sine.inOut", overwrite: true }); }
+  // keep the hands clear: if a section's text reaches the hands, tilt the frame down a touch
+  function tiltFor(p) {
+    var inner = p.querySelector(".pane-inner");
+    var bottom = inner.getBoundingClientRect().bottom - (gsap.getProperty(p, "y") || 0) + 18;
+    var handsTop = fr.hy - fr.h * 0.11; // top knuckles sit ~11% of photo height above the focal point
+    var s = handsTop < bottom ? Math.min(1.3, bottom / handsTop) : 1;
+    gsap.to(tilt, { scale: s, duration: RM ? 0 : 1.4, ease: "power2.inOut", overwrite: true });
+  }
+
+  document.querySelectorAll("[data-step]").forEach(function (st) {
+    var key = st.dataset.step;
+    ScrollTrigger.create({
+      trigger: st, start: "top 58%", end: "bottom 58%",
+      onToggle: function (self) { if (self.isActive) show(key); }
+    });
+  });
+
+  /* ---- 4 · Golden hour: last 20% of the scroll ---- */
+  var maxS = function () { return ScrollTrigger.maxScroll(window); };
+  ScrollTrigger.create({
+    start: function () { return maxS() * .8; }, end: function () { return maxS(); }, scrub: true,
+    onUpdate: function (self) {
+      var t = self.progress;
+      gsap.set(".golden", { opacity: t });
+      sway.forEach(function (tw) { tw.timeScale(1 - .7 * t); });
+    }
+  });
+  if (RM) gsap.set(".golden", { opacity: 0 });
+
+  /* ---- auto-advance: if nobody touches the screen, dawn breaks on its own ---- */
+  var auto = true;
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (e) {
+    window.addEventListener(e, function () { auto = false; }, { passive: true, once: true });
+  });
+  function glide(to, dur) {
+    var from = window.scrollY, t0 = performance.now();
+    if (RM) { window.scrollTo(0, to); return; }
+    (function f(now) {
+      if (!auto) return;
+      var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+  var order = ["a", "b", "c"], idx = 0;
+  function nextAuto(delay) {
+    setTimeout(function () {
+      if (!auto || idx >= order.length || window.scrollY > 10 && idx === 0) return;
+      var st = document.querySelector('[data-step="' + order[idx] + '"]');
+      glide(st.offsetTop - window.innerHeight * .3, idx === 0 ? 2600 : 1600);
+      idx++;
+      nextAuto(idx === 1 ? 6000 : 7500);
+    }, delay);
+  }
+  nextAuto(4000);
+
+  /* ---- keep everything aligned on rotate / resize ---- */
+  var rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { doFrame(); ScrollTrigger.refresh(); if (current) tiltFor(panes[current] || panes.a); }, 150);
+  });
+  ScrollTrigger.refresh();
+  if (window.scrollY < 10) show("intro");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel &amp; Christeena · 10 January 2027</title>
+<meta name="description" content="Holy Matrimony · Sunday 10 January 2027 · Bengaluru">
+<meta property="og:title" content="Samuel &amp; Christeena">
+<meta property="og:description" content="Holy Matrimony · Sunday 10 January 2027 · Bengaluru">
+<!-- WhatsApp needs an absolute URL here once deployed, e.g. https://your-domain/shared/og.jpg -->
+<meta property="og:image" content="../shared/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2A1E14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="../shared/hero.jpg" fetchpriority="high">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* ================= V5 · The Candle ================= */
+html.locked, html.locked body{overflow:hidden;height:100%}
+body{background:#0B0805}
+.app{background:#0B0805;min-height:100svh}
+
+/* ---------- Fixed photo, revealed by the candle's light ---------- */
+.stage{z-index:0;overflow:hidden;background:#0B0805}
+.stage > *{position:absolute;inset:0}
+.photo{opacity:0}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 66%}
+.lit .photo{opacity:1}
+/* the spreading light: a soft-edged disc that grows from the flame (transform-only) */
+.glow-mask{inset:auto!important;left:0;top:0;border-radius:50%;overflow:hidden;
+  -webkit-mask-image:radial-gradient(circle closest-side, #000 64%, rgba(0,0,0,.6) 78%, transparent 100%);
+          mask-image:radial-gradient(circle closest-side, #000 64%, rgba(0,0,0,.6) 78%, transparent 100%);
+  will-change:transform;display:none}
+.glow-mask .gm-photo{position:absolute;will-change:transform}
+.glow-mask img{position:absolute;max-width:none}
+.revealing .glow-mask{display:block}
+.vignette{background:radial-gradient(120% 85% at 50% 48%, rgba(11,8,5,0) 42%, rgba(11,8,5,.55) 78%, rgba(11,8,5,.88) 100%);opacity:0;transition:opacity 2.4s ease}
+.lit .vignette{opacity:1}
+.warm{background:rgba(255,170,80,.08);mix-blend-mode:soft-light;opacity:0}
+.night{background:#050302;opacity:0}
+
+/* ---------- Opening darkness ---------- */
+.opening{position:relative;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(12svh + env(safe-area-inset-bottom));z-index:2}
+.tap{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.34em;font-size:1.05rem;color:var(--oat);opacity:.5;animation:pulse 2.6s ease-in-out infinite;transition:opacity .6s ease}
+@keyframes pulse{50%{opacity:.22}}
+.lit .tap{opacity:0!important;animation:none}
+.date-top{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 7svh);text-align:center;opacity:0;transition:opacity 2s ease 1.2s}
+.date-top p{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.34em;font-size:1rem;color:var(--oat);text-shadow:0 1px 18px rgba(0,0,0,.8)}
+.date-top .names{font-family:var(--display);font-variant:normal;text-transform:none;letter-spacing:.02em;font-weight:300;font-size:1.6rem;color:var(--cream);margin-bottom:.4rem}
+.date-top::before{content:"";position:absolute;inset:-7svh 0 -6svh;z-index:-1;background:linear-gradient(180deg, rgba(11,8,5,.75), rgba(11,8,5,0))}
+.date-top{isolation:isolate}
+.docked-in .date-top{opacity:1}
+.cue{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));width:1px;height:44px;background:rgba(232,220,196,.2);overflow:hidden;opacity:0;transition:opacity 1s ease 1.6s}
+.cue::after{content:"";position:absolute;left:0;top:0;width:1px;height:16px;background:var(--oat);animation:cue 2.4s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes cue{0%{transform:translateY(-18px)}100%{transform:translateY(46px)}}
+.docked-in .cue{opacity:1}
+
+/* ---------- The candle (a real button: lights, then becomes the music toggle) ---------- */
+.candle-btn{position:fixed;left:0;top:0;z-index:9001;width:70px;height:236px;padding:0;margin:0;border:0;background:none;cursor:pointer;
+  transform-origin:0 0;-webkit-tap-highlight-color:transparent}
+.candle-btn::before{content:"";position:absolute;left:-42px;right:-42px;top:-30px;bottom:0}
+.candle-btn:focus-visible{outline:none}
+.candle-btn:focus-visible .candle-svg{filter:drop-shadow(0 0 0 transparent) drop-shadow(0 0 6px rgba(201,162,83,.9))}
+.candle-svg{position:absolute;left:0;top:0;width:70px;height:236px;overflow:visible}
+.flame{position:absolute;left:36.5px;top:27px;width:0;height:0;opacity:0}
+.lit .flame{opacity:1}
+.flame-body{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity}
+.f{position:absolute;border-radius:50% 50% 50% 50% / 64% 64% 36% 36%}
+.f-halo{left:-90px;top:-150px;width:180px;height:200px;border-radius:50%;background:radial-gradient(closest-side, rgba(255,196,120,.42), rgba(255,170,80,.12) 55%, rgba(255,160,70,0) 100%);will-change:opacity}
+.f-outer{left:-9.5px;top:-48px;width:19px;height:50px;background:radial-gradient(ellipse 60% 70% at 50% 72%, #ffd27a 0%, #ffab3d 45%, rgba(255,120,30,.85) 70%, rgba(230,90,20,0) 100%);filter:blur(.6px)}
+.f-inner{left:-5px;top:-32px;width:10px;height:28px;background:radial-gradient(ellipse 55% 65% at 50% 70%, #fffdf2 0%, #fff2c2 50%, rgba(255,226,150,0) 100%)}
+.f-blue{left:-5px;top:-9px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 50% 60%, rgba(90,140,255,.75), rgba(90,120,255,0) 70%)}
+.smoke{position:absolute;left:28px;top:-70px;width:24px;height:70px;opacity:0;pointer-events:none}
+.smoke path{fill:none;stroke:rgba(220,210,200,.45);stroke-width:1.2;stroke-linecap:round;filter:blur(.6px)}
+.spark{position:absolute;left:-60px;top:-80px;width:120px;height:120px;pointer-events:none}
+.candle-btn[aria-pressed="true"] .ring{opacity:1}
+.ring{position:absolute;left:-14px;right:-14px;bottom:-14px;height:60px;border-radius:50%;border:1px solid rgba(201,162,83,.55);opacity:0;transition:opacity .4s ease}
+.flash{position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,50%) var(--fy,40%), rgba(255,236,190,.9), rgba(255,200,120,.25) 30%, rgba(255,180,100,0) 60%)}
+
+/* ---------- Invitation sections ---------- */
+.content{position:relative;z-index:2;color:var(--cream);text-align:center}
+.sec{position:relative;min-height:88svh;padding:10svh 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;isolation:isolate}
+.sec::before{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;top:4svh;bottom:4svh;
+  background:radial-gradient(ellipse 62% 50% at 50% 50%, rgba(14,9,5,.82) 0%, rgba(14,9,5,.7) 55%, rgba(14,9,5,0) 100%)}
+.sec-in{max-width:22rem;width:100%}
+.rv{opacity:0;filter:brightness(.6);transition:opacity 1.4s ease, filter 1.6s ease}
+.in .rv{opacity:1;filter:brightness(1)}
+.in .rv:nth-child(2){transition-delay:.15s}.in .rv:nth-child(3){transition-delay:.3s}
+.in .rv:nth-child(4){transition-delay:.45s}.in .rv:nth-child(5){transition-delay:.6s}.in .rv:nth-child(6){transition-delay:.75s}
+.verse{font-style:italic;font-weight:300;font-size:1.45rem;color:var(--oat)}
+.orn{display:block;width:70px;height:12px;margin:1.1rem auto 1.2rem;stroke:var(--honey);fill:none;stroke-width:1}
+.bless{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.18em;font-size:1rem;color:var(--honey);text-wrap:balance}
+.para{text-align:left;margin-top:1.4rem;font-size:1.12rem;line-height:1.6;color:var(--oat)}
+.para::first-letter{
+  float:left;font-family:var(--display);font-weight:400;font-size:3.6rem;line-height:.9;color:var(--honey);
+  padding:.14em .16em .1em;margin:.06em .38rem 0 0;border:1px solid rgba(201,162,83,.75);
+  background:
+    linear-gradient(rgba(201,162,83,.55),rgba(201,162,83,.55)) 4px 4px / calc(100% - 8px) 1px no-repeat,
+    linear-gradient(rgba(201,162,83,.55),rgba(201,162,83,.55)) 4px calc(100% - 4px) / calc(100% - 8px) 1px no-repeat,
+    linear-gradient(rgba(201,162,83,.55),rgba(201,162,83,.55)) 4px 4px / 1px calc(100% - 8px) no-repeat,
+    linear-gradient(rgba(201,162,83,.55),rgba(201,162,83,.55)) calc(100% - 4px) 4px / 1px calc(100% - 8px) no-repeat,
+    rgba(26,18,11,.5);
+}
+.para .hosts{color:var(--cream);font-size:1.3rem}
+.para .addr{display:block;font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.16em;font-size:.95rem;color:var(--oat);opacity:.85;margin:.2rem 0 .5rem}
+.para .inv{font-style:italic}
+
+.nm{font-weight:300;font-size:clamp(2.6rem, 12cqi, 4rem);line-height:1.04;color:#FFF7EA;text-shadow:0 0 24px rgba(255,190,110,.35)}
+.sec{container-type:inline-size}
+.and{font-style:italic;font-weight:300;font-size:2rem;color:var(--honey);text-shadow:0 0 24px rgba(255,190,110,.35);margin:.2rem 0}
+.parents{margin-top:1.3rem;font-size:1.05rem;color:var(--oat)}
+.addr2{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.14em;font-size:.95rem;color:var(--oat);opacity:.85;margin-top:.2rem}
+
+.evs{display:grid;gap:16px;width:100%;max-width:25rem}
+.ev{padding:22px 18px 20px;border-radius:12px;background:rgba(20,13,8,.6);border:1px solid rgba(201,162,83,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:box-shadow .5s ease, border-color .5s ease}
+.ev:hover,.ev:focus-within{box-shadow:0 0 0 1px rgba(201,162,83,.35), 0 0 42px rgba(255,170,80,.22);border-color:var(--honey)}
+.ev-name{font-size:1.65rem;font-weight:500;color:var(--cream)}
+.ev-when{margin-top:.5rem;font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.14em;font-size:1rem;color:var(--honey)}
+.ev-time{font-family:var(--display);font-variant:normal;text-transform:none;letter-spacing:0;font-size:1.25rem;color:var(--cream);margin-top:.1rem}
+.ev-venue{margin-top:.6rem;font-size:1.08rem;line-height:1.4;color:var(--oat)}
+.ev-actions{justify-content:center;gap:.5rem}
+.ev .btn{padding:0 .75rem;font-size:.66rem;letter-spacing:.1em;white-space:nowrap}
+.kick{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.2em;font-size:1rem;color:var(--honey);margin-bottom:1.2rem}
+
+.cd{display:flex;justify-content:center;gap:.9rem;margin-top:.4rem}
+.cd-unit{display:flex;flex-direction:column;align-items:center;min-width:3.5rem}
+.cd-num{font-size:2.6rem;font-weight:300;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:#FFF7EA;text-shadow:0 0 20px rgba(255,190,110,.3)}
+.cd-lab{font-family:var(--ui);font-weight:300;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--honey);margin-top:.45rem}
+.cd-dot{color:var(--honey);font-size:1.5rem;line-height:1.3}
+.closing{margin-top:2.6rem;font-style:italic;font-weight:300;font-size:1.9rem;color:var(--cream)}
+.foot{margin-top:.8rem;font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.2em;font-size:.95rem;color:var(--oat)}
+.tail{height:70svh}
+
+@media (prefers-reduced-motion:reduce){
+  .tap,.cue::after{animation:none}
+  .rv{filter:none}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="app" id="app">
+  <div class="stage col-fixed" aria-hidden="false">
+    <div class="photo" id="photoLayer"><img id="photo" src="../shared/hero.jpg" alt="Samuel and Christeena holding hands in warm golden light" width="1334" height="2000" fetchpriority="high" decoding="async"></div>
+    <div class="glow-mask" id="glowMask" aria-hidden="true"><div class="gm-photo" id="gmPhoto"><img id="gmImg" src="../shared/hero.jpg" alt="" decoding="async"></div></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="warm" id="warm" aria-hidden="true"></div>
+    <div class="night" id="night" aria-hidden="true"></div>
+  </div>
+
+  <section class="opening" id="opening">
+    <h1 class="sr-only">Samuel &amp; Christeena — wedding invitation, Sunday 10 January 2027</h1>
+    <div class="date-top"><p class="names">Samuel &amp; Christeena</p><p>10 · 01 · 2027</p></div>
+    <p class="tap" id="tap" aria-hidden="true">tap to light</p>
+    <span class="cue" aria-hidden="true"></span>
+  </section>
+
+  <main class="content" id="content">
+    <section class="sec" aria-label="Invitation">
+      <div class="sec-in">
+        <p class="rv verse">“Whom God has joined together”</p>
+        <svg class="rv orn" viewBox="0 0 70 12" aria-hidden="true"><path d="M0 6h26M44 6h26M35 1.5l4.5 4.5-4.5 4.5-4.5-4.5z"/></svg>
+        <p class="rv bless">With the blessings of God Almighty</p>
+        <p class="rv para"><span class="hosts">Mr. Jose Michael &amp; Mrs.&nbsp;Delna&nbsp;Jose</span>
+          <span class="addr">Erakathu House, Bangalore</span>
+          <span class="inv">request the pleasure of your presence at the marriage of their son</span></p>
+      </div>
+    </section>
+
+    <section class="sec" aria-label="The couple">
+      <div class="sec-in">
+        <h2 class="rv nm">Samuel Jose</h2>
+        <p class="rv and">&amp;</p>
+        <p class="rv nm">Christeena Chacko</p>
+        <p class="rv parents">d/o Mr. Chacko C V &amp; Mrs.&nbsp;Beena&nbsp;Chacko</p>
+        <p class="rv addr2">Chirackal Manavalan House, Ayroor&nbsp;P&nbsp;O</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-label="Events">
+      <div class="sec-in" style="max-width:25rem">
+        <h2 class="rv kick">The celebrations</h2>
+        <div class="rv evs" id="events"></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-label="Countdown">
+      <div class="sec-in">
+        <p class="rv kick">Until the candles are lit</p>
+        <div class="rv" id="cd"></div>
+        <p class="rv closing">Two flames, one light</p>
+        <p class="rv foot">With love, the Jose family</p>
+      </div>
+    </section>
+    <div class="tail" aria-hidden="true"></div>
+  </main>
+</div>
+
+<button class="candle-btn" id="candle" type="button" aria-label="Light the candle">
+  <span class="ring" aria-hidden="true"></span>
+  <svg class="candle-svg" viewBox="0 0 70 236" aria-hidden="true">
+    <defs>
+      <linearGradient id="wax" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#cfc1a8"/><stop offset=".32" stop-color="#f4ecde"/><stop offset=".5" stop-color="#fbf6ec"/><stop offset=".78" stop-color="#ebe0cc"/><stop offset="1" stop-color="#c4b497"/>
+      </linearGradient>
+      <linearGradient id="waxV" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/>
+      </linearGradient>
+      <linearGradient id="brass" x1="0" x2="1">
+        <stop offset="0" stop-color="#5c3f17"/><stop offset=".28" stop-color="#b98d3e"/><stop offset=".42" stop-color="#f0d58f"/><stop offset=".62" stop-color="#a57b33"/><stop offset="1" stop-color="#4e3412"/>
+      </linearGradient>
+    </defs>
+    <rect x="23" y="36" width="24" height="152" rx="2.5" fill="url(#wax)"/>
+    <rect x="23" y="36" width="24" height="152" rx="2.5" fill="url(#waxV)"/>
+    <ellipse cx="35" cy="37" rx="12" ry="2.6" fill="#fbf5ea"/>
+    <path d="M44.5 37.5c2.2 5 2.6 11 1.9 18-.4 4.2 1.7 6.4 1.3 9.6-.4 3.1-3.2 3.3-3.4-.6l-.4-24z" fill="#f8f1e4"/>
+    <path d="M25 38c-1.4 3.6-1.6 7.4-.9 10.6.4 2-.9 2.9-1.6 1.6" fill="none" stroke="#efe6d6" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M35.2 37 C35.2 33 35.6 30.4 36.6 27.4" fill="none" stroke="#24180f" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12 188h46c0 8.5-7 14-23 14s-23-5.5-23-14z" fill="url(#brass)"/>
+    <ellipse cx="35" cy="188" rx="23" ry="3" fill="#d8b467"/>
+    <rect x="31" y="201" width="8" height="15" fill="url(#brass)"/>
+    <ellipse cx="35" cy="221" rx="31" ry="7" fill="url(#brass)"/>
+    <ellipse cx="35" cy="219" rx="22" ry="3.2" fill="#f2d995" opacity=".35"/>
+  </svg>
+  <span class="flame" id="flame" aria-hidden="true">
+    <span class="flame-body" id="flameBody">
+      <span class="f f-halo" id="halo"></span>
+      <span class="f f-outer"></span>
+      <span class="f f-inner"></span>
+      <span class="f f-blue"></span>
+    </span>
+    <svg class="smoke" id="smoke" viewBox="0 0 24 70"><path d="M12 70c-6-9 6-15 0-24s-6-14 2-22c5-5 1-12-3-18"/></svg>
+    <canvas class="spark" id="spark" width="240" height="240"></canvas>
+  </span>
+</button>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<script src="../shared/invite.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = INVITE, RM = Invite.reducedMotion, html = document.documentElement;
+  var app = document.getElementById("app"), candle = document.getElementById("candle");
+  var stage = document.querySelector(".stage"), photo = document.getElementById("photo");
+  var gm = document.getElementById("glowMask"), gmPhoto = document.getElementById("gmPhoto"), gmImg = document.getElementById("gmImg");
+  var flameBody = document.getElementById("flameBody"), halo = document.getElementById("halo"), warm = document.getElementById("warm");
+
+  document.getElementById("events").innerHTML = D.events.map(function (ev) { return Invite.eventCard(ev); }).join("");
+  document.getElementById("cd").innerHTML = Invite.countdownHTML();
+  Invite.wire(document);
+  Invite.countdown(document.getElementById("cd"));
+  Invite.grain();
+
+  /* ---------- geometry ---------- */
+  var fr;
+  function frame() { fr = Invite.frame(photo, stage, function (W) { return W * .45; }, function (W, H) { return H * .66; }); }
+  frame();
+  var CW = 70, CH = 236, DOCK = .3;
+  var safeProbe = document.createElement("div");
+  safeProbe.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none";
+  document.body.appendChild(safeProbe);
+  function colBox() {
+    var a = app.getBoundingClientRect();
+    return { left: a.left, right: a.right, w: a.width, h: window.innerHeight };
+  }
+  function centerPos() {
+    var c = colBox();
+    return { x: c.left + c.w / 2 - CW / 2, y: Math.max(30, c.h * .5 - CH * .62), s: 1 };
+  }
+  function dockPos() {
+    var c = colBox(), sb = safeProbe.offsetHeight || 0;
+    return { x: c.right - 22 - CW * DOCK - 8, y: c.h - 18 - sb - CH * DOCK, s: DOCK };
+  }
+  function place(p) { candle.style.transform = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px) scale(" + p.s + ")"; }
+  var docked = false;
+  place(centerPos());
+
+  /* ---------- flame: layered noise, never a visible loop ---------- */
+  var phases = []; for (var i = 0; i < 9; i++) phases.push(Math.random() * 1000);
+  function n(t, a, b, c, k) { // sum of incommensurate sines + phase offsets → smooth pseudo-noise in [-1,1]
+    return (Math.sin(t * a + phases[k]) * .5 + Math.sin(t * b + phases[k + 1]) * .3 + Math.sin(t * c + phases[k + 2]) * .2);
+  }
+  var gust = 0, gustT = 0, flick = false;
+  function flickerLoop(now) {
+    if (!flick) return;
+    var t = now / 1000;
+    if (now > gustT) { gust = Math.random() < .35 ? .6 + Math.random() * .6 : 0; gustT = now + 900 + Math.random() * 2600; }
+    var g = gust * (Math.sin(t * 23.7) * .5 + .5);
+    var sy = 1 + n(t, 7.3, 13.1, 23.9, 0) * .07 + g * .06;
+    var sx = 1 + n(t, 5.1, 11.7, 19.3, 3) * .04 - g * .03;
+    var sk = n(t, 2.3, 4.9, 9.7, 6) * 3.2 + g * n(t, 17, 29, 41, 1) * 4;
+    var op = .92 + n(t, 9.1, 15.3, 31.7, 2) * .06 - g * .05;
+    flameBody.style.transform = "skewX(" + sk.toFixed(2) + "deg) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")";
+    flameBody.style.opacity = op.toFixed(3);
+    var lvl = n(t, 3.7, 8.3, 17.9, 4);
+    halo.style.opacity = (.85 + lvl * .12 - g * .1).toFixed(3);
+    warm.style.opacity = (.75 + lvl * .25 - g * .2).toFixed(3);
+    requestAnimationFrame(flickerLoop);
+  }
+
+  /* ---------- the strike: sparks + 100ms flash ---------- */
+  function sparks() {
+    var cv = document.getElementById("spark"), ctx = cv.getContext("2d");
+    var P = [];
+    for (var i = 0; i < 22; i++) {
+      var a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 50 + Math.random() * 120;
+      P.push({ x: 120 + 18, y: 160 - 10, vx: Math.cos(a) * v - 40, vy: Math.sin(a) * v, life: .35 + Math.random() * .45, r: .8 + Math.random() * 1.4 });
+    }
+    var t0 = performance.now(), last = t0;
+    (function f(now) {
+      var dt = (now - last) / 1000; last = now;
+      var age = (now - t0) / 1000;
+      ctx.clearRect(0, 0, 240, 240);
+      var alive = false;
+      P.forEach(function (p) {
+        if (age > p.life) return; alive = true;
+        p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        var k = 1 - age / p.life;
+        ctx.fillStyle = "rgba(255," + (150 + 90 * k | 0) + "," + (60 + 80 * k | 0) + "," + k.toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.6 + k), 0, 6.283); ctx.fill();
+      });
+      if (alive) requestAnimationFrame(f); else ctx.clearRect(0, 0, 240, 240);
+    })(t0);
+  }
+
+  /* ---------- glow reveal: a soft disc of light grows from the flame (transform-only) ---------- */
+  function flamePoint() {
+    var r = document.getElementById("flame").getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return { x: r.left - s.left, y: r.top - s.top - 18 };
+  }
+  function reveal(done) {
+    var W = stage.clientWidth, H = stage.clientHeight, f = flamePoint();
+    var R = Math.hypot(Math.max(f.x, W - f.x), Math.max(f.y, H - f.y)) * 1.4;
+    gm.style.width = gm.style.height = 2 * R + "px";
+    gm.style.left = f.x - R + "px"; gm.style.top = f.y - R + "px";
+    gmPhoto.style.width = W + "px"; gmPhoto.style.height = H + "px";
+    gmPhoto.style.left = R - f.x + "px"; gmPhoto.style.top = R - f.y + "px";
+    gmPhoto.style.transformOrigin = (f.x) + "px " + (f.y) + "px";
+    gmImg.style.cssText = "width:" + fr.w + "px;height:" + fr.h + "px;left:" + fr.left + "px;top:" + fr.top + "px";
+    html.classList.add("revealing");
+    var t0 = performance.now(), DUR = 3000, slow = 0, lastT = t0, fallback = false;
+    (function f2(now) {
+      var k = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
+      var s = Math.max(.02, e);
+      gm.style.transform = "scale(" + s + ")";
+      gmPhoto.style.transform = "scale(" + (1 / s) + ")";
+      // if the device can't keep up, finish with a simple crossfade
+      if (now - lastT > 70) slow++; lastT = now;
+      if (slow > 6 && !fallback) {
+        fallback = true; html.classList.remove("revealing");
+        document.getElementById("photoLayer").style.transition = "opacity 1.4s ease";
+        html.classList.add("lit"); done(); return;
+      }
+      if (k < 1) requestAnimationFrame(f2);
+      else { html.classList.add("lit"); requestAnimationFrame(function () { html.classList.remove("revealing"); }); done(); }
+    })(t0);
+  }
+
+  /* ---------- dock the candle bottom-right ---------- */
+  function dock(instant) {
+    var from = centerPos(), to = dockPos();
+    docked = true;
+    if (instant || RM) { place(to); afterDock(); return; }
+    candle.animate([
+      { transform: "translate(" + from.x + "px," + from.y + "px) scale(1)" },
+      { transform: "translate(" + to.x + "px," + to.y + "px) scale(" + DOCK + ")" }
+    ], { duration: 1400, easing: "cubic-bezier(.65,0,.25,1)" }).onfinish = afterDock;
+    place(to);
+  }
+  function afterDock() {
+    html.classList.remove("locked"); html.classList.add("docked-in");
+    candle.setAttribute("aria-label", "Play background music");
+    Invite.music({ button: candle, keepVisible: true });
+  }
+
+  /* ---------- light it ---------- */
+  var lit = false, cancelIdle = null;
+  function light() {
+    if (lit) return; lit = true;
+    if (cancelIdle) cancelIdle();
+    document.getElementById("flame").style.opacity = 1;
+    html.classList.add("striking");
+    if (RM) {
+      html.classList.add("lit"); dock(true); return;
+    }
+    sparks();
+    var f = candle.getBoundingClientRect();
+    var fl = document.getElementById("flash");
+    fl.style.setProperty("--fx", (f.left + 36) + "px"); fl.style.setProperty("--fy", (f.top + 20) + "px");
+    fl.animate([{ opacity: 0 }, { opacity: .85, offset: .3 }, { opacity: 0 }], { duration: 160, easing: "ease-out" });
+    // the flame catches: small, then breathes up to size
+    flameBody.animate([{ transform: "scale(.2,.1)", opacity: 0 }, { transform: "scale(.7,1.25)", opacity: 1, offset: .45 }, { transform: "scale(1,1)", opacity: .95 }],
+      { duration: 700, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = function () { flick = true; requestAnimationFrame(flickerLoop); };
+    document.getElementById("smoke").animate([{ opacity: 0, transform: "translateY(10px) scale(.8)" }, { opacity: .55, offset: .2 }, { opacity: 0, transform: "translate(6px,-46px) scale(1.25,1.4)" }],
+      { duration: 2600, delay: 300, easing: "ease-out" });
+    setTimeout(function () { reveal(function () { setTimeout(function () { dock(false); }, 350); }); }, 380);
+  }
+
+  candle.addEventListener("click", function () { if (!lit) light(); });
+  document.getElementById("opening").addEventListener("click", function () { if (!lit) light(); });
+
+  /* ---------- entrances: the candlelight reaches each line ---------- */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -18% 0px" });
+  document.querySelectorAll(".sec").forEach(function (s) { io.observe(s); });
+
+  /* ---------- ending: the room goes dark, the little flame stays ---------- */
+  var night = document.getElementById("night"), ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight, span = window.innerHeight * .9;
+      var p = Math.max(0, Math.min(1, (window.scrollY - (max - span)) / span));
+      night.style.opacity = (p * .93).toFixed(3);
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  window.addEventListener("resize", function () {
+    frame();
+    place(docked ? dockPos() : centerPos());
+  });
+
+  /* ---------- start ---------- */
+  if (RM) { light(); }
+  else cancelIdle = Invite.onIdle(4000, light);
+})();
+</script>
+</body>
+</html>

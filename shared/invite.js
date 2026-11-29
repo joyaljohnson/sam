@@ -1,0 +1,310 @@
+/* ------------------------------------------------------------------
+   Shared invitation data + helpers for all five versions.
+   - INVITE: the exact wording and event details (single source of truth)
+   - Invite.eventCard(): card markup (each version styles it)
+   - Invite.ics(): Apple / Outlook calendar file, both events, Asia/Kolkata
+   - Invite.countdown(), Invite.music(), Invite.grain(), Invite.onIdle()
+   - Invite.frame(): place the photo so the clasped hands land on a target point
+------------------------------------------------------------------- */
+(function () {
+  "use strict";
+
+  var BASE = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? s.replace(/[^/]*$/, "") : "../shared/";
+  })();
+
+  var INVITE = {
+    blessing: "With the blessings of God Almighty",
+    hosts: "Mr. Jose Michael & Mrs. Delna Jose",
+    hostsAddress: "Erakathu House, Bangalore",
+    invitation: "request the pleasure of your presence at the marriage of their son",
+    groom: "Samuel Jose",
+    connector: "with",
+    bride: "Christeena Chacko",
+    brideParents: "d/o Mr. Chacko C V & Mrs. Beena Chacko",
+    brideAddress: "Chirackal Manavalan House, Ayroor P O",
+    footer: "With love, the Jose family",
+    photoAlt: "Samuel and Christeena holding hands in warm golden light",
+    photo: BASE + "hero.jpg",
+    music: BASE + "music.mp3",
+    // Focal point of the clasped hands in hero.jpg (fraction of width/height)
+    hands: { x: 0.337, y: 0.69 },
+    photoSize: { w: 1334, h: 2000 },
+    // 10 Jan 2027, 3:00 PM IST
+    target: Date.UTC(2027, 0, 10, 9, 30, 0),
+    events: [
+      {
+        id: "matrimony",
+        name: "Holy Matrimony",
+        day: "Sunday",
+        date: "10 January 2027",
+        dateShort: "Sun · 10 Jan 2027",
+        time: "3:00 PM",
+        venue: ["St Thomas Church, HAL", "Jeevan Bima Nagar, Bengaluru"],
+        map: "https://maps.app.goo.gl/r3G1Q3aFHgnMkExk7",
+        gcal: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Holy+Matrimony+%E2%80%94+Samuel+%26+Christeena&dates=20270110T093000Z/20270110T113000Z&location=St+Thomas+Church,+HAL,+Jeevan+Bima+Nagar,+Bengaluru",
+        start: "20270110T150000",
+        end: "20270110T170000",
+        location: "St Thomas Church, HAL, Jeevan Bima Nagar, Bengaluru"
+      },
+      {
+        id: "reception",
+        name: "Wedding Reception",
+        day: "Sunday",
+        date: "10 January 2027",
+        dateShort: "Sun · 10 Jan 2027",
+        time: "from 7:00 PM",
+        venue: ["The Lily Pond", "Balagere Main Road, Bengaluru"],
+        map: "https://maps.app.goo.gl/ro5bjaEdzCzWSvpM9",
+        gcal: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception+%E2%80%94+Samuel+%26+Christeena&dates=20270110T133000Z/20270110T163000Z&location=The+Lily+Pond,+Balagere+Main+Road,+Bengaluru",
+        start: "20270110T190000",
+        end: "20270110T220000",
+        location: "The Lily Pond, Balagere Main Road, Bengaluru"
+      }
+    ]
+  };
+
+  var ICON = {
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+    soundOff: '<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+    soundOn: '<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  /* ---------- Event card markup ---------- */
+  function eventCard(ev, opts) {
+    opts = opts || {};
+    var tag = opts.tag || "article";
+    var h = opts.heading || "h3";
+    var menuId = "cal-" + ev.id + (opts.suffix || "");
+    return (
+      "<" + tag + ' class="ev ' + (opts.cls || "") + '" aria-labelledby="ev-' + ev.id + (opts.suffix || "") + '">' +
+      (opts.before || "") +
+      "<" + h + ' class="ev-name" id="ev-' + ev.id + (opts.suffix || "") + '">' + esc(ev.name) + "</" + h + ">" +
+      '<p class="ev-when"><span class="ev-day">' + esc(ev.day + ", " + ev.date) + '</span><span class="ev-time">' + esc(ev.time) + "</span></p>" +
+      '<p class="ev-venue"><span>' + esc(ev.venue[0]) + "</span><span>" + esc(ev.venue[1]) + "</span></p>" +
+      '<div class="ev-actions">' +
+      '<a class="btn" href="' + esc(ev.map) + '" target="_blank" rel="noopener">' + ICON.pin + "<span>Directions</span></a>" +
+      '<div class="cal"><button class="btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + menuId + '">' + ICON.cal + "<span>Add to calendar</span></button>" +
+      '<div class="cal-menu" id="' + menuId + '" hidden>' +
+      '<a href="' + esc(ev.gcal) + '" target="_blank" rel="noopener">Google Calendar</a>' +
+      '<button type="button" data-ics>Apple Calendar (.ics)<small>Adds both events</small></button>' +
+      "</div></div></div>" +
+      (opts.after || "") +
+      "</" + tag + ">"
+    );
+  }
+
+  /* ---------- .ics (both events, Asia/Kolkata) ---------- */
+  function icsText() {
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    var lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Jose family//Wedding invitation//EN",
+      "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Samuel & Christeena",
+      "BEGIN:VTIMEZONE", "TZID:Asia/Kolkata", "BEGIN:STANDARD", "DTSTART:19700101T000000",
+      "TZOFFSETFROM:+0530", "TZOFFSETTO:+0530", "TZNAME:IST", "END:STANDARD", "END:VTIMEZONE"
+    ];
+    INVITE.events.forEach(function (ev) {
+      lines.push(
+        "BEGIN:VEVENT",
+        "UID:" + ev.id + "-20270110@samuel-christeena",
+        "DTSTAMP:" + stamp,
+        "DTSTART;TZID=Asia/Kolkata:" + ev.start,
+        "DTEND;TZID=Asia/Kolkata:" + ev.end,
+        "SUMMARY:" + ev.name + " — Samuel & Christeena",
+        "LOCATION:" + ev.location.replace(/,/g, "\\,"),
+        "DESCRIPTION:Directions: " + ev.map,
+        "BEGIN:VALARM", "TRIGGER:-PT3H", "ACTION:DISPLAY", "DESCRIPTION:" + ev.name, "END:VALARM",
+        "END:VEVENT"
+      );
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+  function downloadIcs() {
+    var blob = new Blob([icsText()], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "samuel-christeena-wedding.ics";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+
+  /* ---------- Wire calendar menus inside a root ---------- */
+  var openMenu = null;
+  function closeMenu(focusBtn) {
+    if (!openMenu) return;
+    openMenu.menu.hidden = true;
+    openMenu.btn.setAttribute("aria-expanded", "false");
+    if (focusBtn) openMenu.btn.focus();
+    openMenu = null;
+  }
+  function wire(root) {
+    (root || document).querySelectorAll(".cal").forEach(function (cal) {
+      if (cal.dataset.wired) return;
+      cal.dataset.wired = "1";
+      var btn = cal.querySelector("button[aria-controls]");
+      var menu = cal.querySelector(".cal-menu");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = openMenu && openMenu.menu === menu;
+        closeMenu();
+        if (isOpen) return;
+        // open upwards if there isn't room below
+        var r = btn.getBoundingClientRect();
+        cal.classList.toggle("up", window.innerHeight - r.bottom < 150);
+        menu.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+        openMenu = { menu: menu, btn: btn };
+        var first = menu.querySelector("a,button");
+        if (first) first.focus({ preventScroll: true });
+      });
+      menu.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (e.target.closest("[data-ics]")) downloadIcs();
+        if (e.target.closest("a,button")) setTimeout(closeMenu, 50);
+      });
+    });
+  }
+  document.addEventListener("click", function () { closeMenu(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(true); });
+
+  /* ---------- Countdown (days · hours · minutes) ---------- */
+  function countdown(root) {
+    var d = root.querySelector('[data-cd="d"]'),
+        h = root.querySelector('[data-cd="h"]'),
+        m = root.querySelector('[data-cd="m"]');
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    function tick() {
+      var diff = Math.max(0, INVITE.target - Date.now());
+      var mins = Math.floor(diff / 60000);
+      d.textContent = Math.floor(mins / 1440);
+      h.textContent = pad(Math.floor((mins % 1440) / 60));
+      m.textContent = pad(mins % 60);
+      if (diff === 0) root.classList.add("cd-done");
+    }
+    tick();
+    setInterval(tick, 20000);
+  }
+  function countdownHTML(cls) {
+    return '<div class="cd ' + (cls || "") + '" role="timer" aria-label="Time until the wedding">' +
+      '<div class="cd-unit"><span class="cd-num" data-cd="d">0</span><span class="cd-lab">days</span></div>' +
+      '<span class="cd-dot" aria-hidden="true">·</span>' +
+      '<div class="cd-unit"><span class="cd-num" data-cd="h">00</span><span class="cd-lab">hours</span></div>' +
+      '<span class="cd-dot" aria-hidden="true">·</span>' +
+      '<div class="cd-unit"><span class="cd-num" data-cd="m">00</span><span class="cd-lab">minutes</span></div>' +
+      "</div>";
+  }
+
+  /* ---------- Optional background music (off by default) ---------- */
+  function music(opts) {
+    opts = opts || {};
+    var btn = opts.button;
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.className = "music";
+      btn.type = "button";
+      btn.innerHTML = ICON.soundOff + ICON.soundOn;
+      document.body.appendChild(btn);
+    }
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Play background music");
+    if (!opts.keepVisible) btn.hidden = true;
+    var audio = null, ok = false;
+    // Only reveal the toggle if the file actually exists
+    try {
+      fetch(INVITE.music, { method: "HEAD" }).then(function (r) {
+        if (r.ok) { ok = true; btn.hidden = false; }
+      }).catch(function () {});
+    } catch (e) {}
+    btn.addEventListener("click", function () {
+      if (!ok) return;
+      if (!audio) {
+        audio = new Audio(INVITE.music);
+        audio.loop = true;
+        audio.volume = 0.55;
+        audio.addEventListener("error", function () { btn.hidden = true; });
+      }
+      var on = btn.getAttribute("aria-pressed") !== "true";
+      if (on) audio.play().catch(function () { on = false; sync(); });
+      else audio.pause();
+      sync();
+      function sync() {
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.setAttribute("aria-label", on ? "Mute background music" : "Play background music");
+      }
+      if (opts.onToggle) opts.onToggle(on);
+    });
+    return btn;
+  }
+
+  /* ---------- Grain overlay ---------- */
+  function grain() {
+    var g = document.createElement("div");
+    g.className = "grain";
+    g.setAttribute("aria-hidden", "true");
+    document.body.appendChild(g);
+  }
+
+  /* ---------- Idle auto-advance ---------- */
+  function onIdle(ms, cb) {
+    var t, done = false;
+    var evs = ["pointerdown", "keydown", "wheel", "touchstart", "scroll"];
+    function reset() { if (done) return; clearTimeout(t); t = setTimeout(fire, ms); }
+    function fire() { if (done) return; cancel(); cb(); }
+    function cancel() {
+      done = true; clearTimeout(t);
+      evs.forEach(function (e) { window.removeEventListener(e, reset, true); });
+    }
+    evs.forEach(function (e) { window.addEventListener(e, reset, { capture: true, passive: true }); });
+    reset();
+    return cancel;
+  }
+
+  /* ---------- Frame the photo: hands at (tx, ty) inside box (W x H) ----------
+     Non-destructive: computes size + offset for an absolutely positioned <img>
+     so it always covers the box and the hands sit on the requested point. */
+  function frameRect(W, H, tx, ty, minScale) {
+    var p = INVITE.photoSize, f = INVITE.hands;
+    var s = Math.max(
+      W / p.w, H / p.h,
+      tx / (f.x * p.w), (W - tx) / ((1 - f.x) * p.w),
+      ty / (f.y * p.h), (H - ty) / ((1 - f.y) * p.h)
+    ) * (minScale || 1);
+    var w = p.w * s, h = p.h * s;
+    var left = Math.min(0, Math.max(W - w, tx - f.x * w));
+    var top = Math.min(0, Math.max(H - h, ty - f.y * h));
+    return { w: w, h: h, left: left, top: top, hx: left + f.x * w, hy: top + f.y * h };
+  }
+  function frame(img, box, tx, ty, minScale) {
+    var W = box.clientWidth, H = box.clientHeight;
+    var r = frameRect(W, H, typeof tx === "function" ? tx(W, H) : tx, typeof ty === "function" ? ty(W, H) : ty, minScale);
+    img.style.cssText += ";position:absolute;object-fit:fill;max-width:none;width:" + r.w + "px;height:" + r.h + "px;left:" + r.left + "px;top:" + r.top + "px;inset:auto;";
+    img.style.left = r.left + "px"; img.style.top = r.top + "px";
+    return r;
+  }
+
+  // an invitation should always open at the beginning of its story
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  window.INVITE = INVITE;
+  window.Invite = {
+    data: INVITE, icon: ICON, esc: esc,
+    eventCard: eventCard, wire: wire, ics: downloadIcs, icsText: icsText,
+    countdown: countdown, countdownHTML: countdownHTML,
+    music: music, grain: grain, onIdle: onIdle,
+    frame: frame, frameRect: frameRect,
+    reducedMotion: rm
+  };
+})();

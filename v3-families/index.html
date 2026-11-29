@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel &amp; Christeena · 10 January 2027</title>
+<meta name="description" content="Holy Matrimony · Sunday 10 January 2027 · Bengaluru">
+<meta property="og:title" content="Samuel &amp; Christeena">
+<meta property="og:description" content="Holy Matrimony · Sunday 10 January 2027 · Bengaluru">
+<!-- WhatsApp needs an absolute URL here once deployed, e.g. https://your-domain/shared/og.jpg -->
+<meta property="og:image" content="../shared/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2A1E14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="../shared/hero.jpg" fetchpriority="high">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/base.css">
+<script>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
+</script>
+<style>
+/* ================= V3 · Two Families ================= */
+:root{--gold-ink:#7E6029;--line:rgba(201,162,83,.85)}
+body{background:var(--cream)}
+.app{background:var(--cream)}
+
+/* ---------- Stage ---------- */
+.stage{position:relative;overflow:hidden;background:var(--ink)}
+.photo{position:relative;height:100svh;overflow:hidden}
+.photo-in{position:absolute;inset:0;will-change:transform}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 69%}
+.title-wrap{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 6svh) 24px 0;text-align:center;pointer-events:none}
+.title-wrap::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 16svh);z-index:-1;
+  background:linear-gradient(180deg, rgba(26,18,11,.82) 0%, rgba(26,18,11,.62) 55%, rgba(26,18,11,0) 100%)}
+.title{font-weight:300;font-size:clamp(2.6rem, 12.4cqi, 4rem);line-height:1.02;color:var(--cream);letter-spacing:.005em}
+.photo{container-type:inline-size}
+.title .amp{font-style:italic;color:var(--honey);font-weight:300;padding-left:.12em}
+.title-date{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.32em;font-size:1rem;color:var(--oat);margin-top:1rem}
+
+.panel{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 26px;min-height:50svh;overflow:hidden}
+.panel-in{position:relative;width:100%;max-width:23rem;font-size:calc(1rem * var(--k, 1))}
+.groom{--k:1.05;background-color:var(--umber);color:var(--oat);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .35' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .03 0 0 0 0 .02 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+.bride{--k:1;background-color:var(--oat);color:var(--umber);
+  background-image:repeating-linear-gradient(90deg, rgba(74,56,38,.035) 0 2px, rgba(255,255,255,.03) 2px 5px, rgba(74,56,38,0) 5px 7px)}
+.hosts{font-size:1.42em;line-height:1.25;font-weight:400}
+.addr{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.14em;font-size:.95em;margin-top:.45em;opacity:.85;text-wrap:balance}
+.rel{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.32em;font-size:.95em;margin-top:1.5em}
+.nm{font-weight:300;font-size:clamp(2.5em, 11cqi, 3.7em);line-height:1.04;margin-top:.12em}
+.panel{container-type:inline-size}
+.groom .rel{color:var(--honey)}
+.groom .nm{color:var(--cream)}
+.bride .rel{color:var(--shadow)}
+.bride .addr{color:var(--shadow);opacity:1}
+
+.seam{position:absolute;left:0;right:0;top:50%;height:0;z-index:5;pointer-events:none}
+.seam-line{position:absolute;left:24px;right:24px;top:-.5px;height:1px;background:var(--line)}
+.pill{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);white-space:nowrap;
+  padding:.5rem 1.05rem .55rem;border-radius:999px;background:var(--umber);border:1px solid var(--line);
+  font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.2em;font-size:.88rem;color:var(--oat)}
+.cue{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));width:1px;height:40px;background:rgba(74,56,38,.22);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;top:0;width:1px;height:14px;background:var(--shadow);animation:cue 2.2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes cue{0%{transform:translateY(-16px)}100%{transform:translateY(42px)}}
+
+/* pinned version: the two panels are doors laid over the photo */
+.fx .stage{height:100svh}
+.fx .doors{position:absolute;inset:0;z-index:3}
+.fx .panel{position:absolute;left:0;right:0;height:50%;min-height:0;will-change:transform}
+.fx .groom{top:0}
+.fx .bride{bottom:0}
+.fx .photo{position:absolute;inset:0;height:auto}
+.fx .title-wrap{opacity:0}
+.fx .ln{opacity:0}
+.fx .cue{display:block}
+.doors{position:relative}
+html:not(.fx) .cue{display:none}
+
+/* desktop ≥900px: the families stand side by side and part sideways */
+@media (min-width:900px){
+  .fx .app{max-width:none}
+  .fx .backdrop{display:none}
+  .fx .panel{top:0!important;bottom:0!important;height:auto;width:50%}
+  .fx .groom{left:0;right:auto}
+  .fx .bride{right:0;left:auto}
+  .fx .seam{top:0;bottom:0;left:50%;right:auto;width:0;height:auto}
+  .fx .seam-line{left:-.5px;right:auto;top:24px;bottom:24px;width:1px;height:auto}
+  .fx .pill{top:50%}
+  .fx .invite{max-width:620px;margin:0 auto}
+}
+
+/* ---------- Invitation (normal scroll, cream) ---------- */
+.invite{position:relative;padding:12svh 26px calc(90px + env(safe-area-inset-bottom));color:var(--umber);text-align:center;background:var(--cream)}
+.blessing{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.18em;font-size:1rem;color:var(--gold-ink);text-wrap:balance}
+.hair{display:block;width:56px;height:1px;background:var(--honey);margin:1.4rem auto}
+.para{font-size:1.18rem;line-height:1.7;max-width:22rem;margin:0 auto;color:var(--umber)}
+.para .big{display:block;font-size:2rem;line-height:1.15;font-weight:400;margin:.4rem 0 .25rem}
+.para em{font-weight:300;color:var(--shadow)}
+.para .amp{font-style:italic;color:var(--gold-ink)}
+.fam{font-size:1.02rem;color:var(--shadow);margin-top:1.3rem;line-height:1.55;text-wrap:balance}
+.fam .sc2{display:block;font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.1em;font-size:.95rem}
+.fam .amp{display:block;font-style:italic;color:var(--gold-ink);margin:.35rem 0}
+
+.emblem{display:block;width:120px;height:110px;margin:2.4rem auto 2rem;overflow:visible}
+.emblem path,.emblem circle,.emblem line{fill:none;stroke:var(--gold-ink);stroke-width:1.1;stroke-linecap:round}
+
+.evs{display:grid;gap:22px;max-width:25rem;margin:0 auto}
+.ev{position:relative;padding:26px 18px 22px;background:#FBF7EF;border:1px solid var(--honey);text-align:center}
+.ev::before{content:"";position:absolute;inset:4px;border:1px solid var(--honey);pointer-events:none}
+.ev-name{font-family:var(--display);font-weight:500;font-size:1.65rem;line-height:1.2;color:var(--umber)}
+.ev-when{margin-top:.9rem;font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.14em;font-size:1rem;color:var(--shadow)}
+.ev-time{font-family:var(--display)!important;font-variant:normal!important;text-transform:none!important;letter-spacing:0!important;font-size:1.3rem;color:var(--umber);margin-top:.1rem}
+.ev-when::before,.ev-venue::before{content:"";display:block;width:40px;height:1px;background:var(--honey);margin:0 auto .9rem}
+.ev-venue{margin-top:.9rem;font-size:1.1rem;line-height:1.45;color:var(--umber)}
+.ev-actions{justify-content:center}
+.ev .btn{color:var(--umber);border-color:rgba(126,96,41,.6);padding:0 .75rem;letter-spacing:.1em;font-size:.66rem;white-space:nowrap}
+.ev-actions{gap:.5rem}
+.ev .btn:hover{background:rgba(201,162,83,.16)}
+
+.cd{display:flex;justify-content:center;align-items:flex-start;gap:.9rem;margin-top:1rem}
+.cd-unit{display:flex;flex-direction:column;align-items:center;min-width:3.6rem}
+.cd-num{font-size:2.6rem;font-weight:300;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--umber)}
+.cd-lab{font-family:var(--ui);font-weight:300;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);margin-top:.5rem}
+.cd-dot{color:var(--honey);font-size:1.6rem;line-height:1.3}
+.countdown{margin-top:3.4rem}
+.closing{margin-top:3rem;font-style:italic;font-weight:300;font-size:1.6rem;color:var(--umber)}
+.foot{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.2em;font-size:.95rem;color:var(--shadow);margin-top:.6rem}
+.music{color:var(--umber);background:rgba(245,239,228,.75);border-color:rgba(126,96,41,.5)}
+.reveal{transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+.fx .reveal:not(.in){opacity:0;transform:translateY(14px)}
+
+@media (prefers-reduced-motion:reduce){ .cue::after{animation:none} }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="app">
+  <h1 class="sr-only">Samuel &amp; Christeena — wedding invitation, Sunday 10 January 2027</h1>
+
+  <section class="stage" id="stage" aria-label="Two families">
+    <div class="doors">
+      <div class="panel groom" id="groom">
+        <div class="panel-in">
+          <p class="ln hosts">Mr. Jose Michael &amp; Mrs.&nbsp;Delna&nbsp;Jose</p>
+          <p class="ln addr">Erakathu House, Bangalore</p>
+          <p class="ln rel">their son</p>
+          <p class="ln nm">Samuel Jose</p>
+        </div>
+      </div>
+      <div class="panel bride" id="bride">
+        <div class="panel-in">
+          <p class="ln hosts">Mr. Chacko C V &amp; Mrs.&nbsp;Beena&nbsp;Chacko</p>
+          <p class="ln addr">Chirackal Manavalan House, Ayroor P O</p>
+          <p class="ln rel">their daughter</p>
+          <p class="ln nm">Christeena Chacko</p>
+        </div>
+        <span class="cue" aria-hidden="true"></span>
+      </div>
+      <div class="seam" aria-hidden="true"><span class="seam-line"></span><span class="pill">Two families · One blessing</span></div>
+    </div>
+
+    <div class="photo" id="photo">
+      <div class="photo-in" id="photoIn">
+        <img id="hero" src="../shared/hero.jpg" alt="Samuel and Christeena holding hands in warm golden light" width="1334" height="2000" fetchpriority="high" decoding="async">
+      </div>
+      <div class="title-wrap" id="title">
+        <p class="title">Samuel<span class="amp">&amp;</span><br>Christeena</p>
+        <p class="title-date">10 · 01 · 2027</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="invite" aria-label="Invitation">
+    <p class="blessing reveal">With the blessings of God Almighty</p>
+    <span class="hair reveal" aria-hidden="true"></span>
+    <p class="para reveal">
+      Mr. Jose Michael <span class="amp">&amp;</span> Mrs. Delna Jose
+      <em>request the pleasure of your presence at the Holy Matrimony of their son</em>
+      <span class="big">Samuel Jose</span>
+      <em>with</em>
+      <span class="big">Christeena Chacko</span>
+    </p>
+    <p class="fam reveal"><span class="sc2">Erakathu House, Bangalore</span>
+      <span class="amp" aria-hidden="true">&amp;</span>
+      d/o Mr. Chacko C V &amp; Mrs.&nbsp;Beena&nbsp;Chacko
+      <span class="sc2">Chirackal Manavalan House, Ayroor&nbsp;P&nbsp;O</span></p>
+
+    <svg class="emblem" id="emblem" viewBox="0 0 120 110" role="img" aria-label="Two interlocking rings beneath a cross">
+      <line x1="60" y1="4" x2="60" y2="34"/>
+      <line x1="50" y1="14" x2="70" y2="14"/>
+      <circle cx="47" cy="72" r="24"/>
+      <circle cx="73" cy="72" r="24"/>
+    </svg>
+
+    <div class="evs" id="events"></div>
+
+    <div class="countdown reveal">
+      <p class="blessing">Counting the days</p>
+      <div id="cd"></div>
+    </div>
+    <p class="closing reveal">Two families, one blessing</p>
+    <p class="foot reveal">With love, the Jose family</p>
+  </section>
+</div>
+
+<script src="../shared/invite.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  var D = INVITE, RM = Invite.reducedMotion, root = document.documentElement;
+
+  document.getElementById("events").innerHTML = D.events.map(function (ev) { return Invite.eventCard(ev, { cls: "reveal" }); }).join("");
+  document.getElementById("cd").innerHTML = Invite.countdownHTML();
+  Invite.wire(document);
+  Invite.countdown(document.getElementById("cd"));
+  Invite.grain();
+  Invite.music();
+
+  /* hands dead-centre of the stage */
+  var photo = document.getElementById("photo"), img = document.getElementById("hero"), photoIn = document.getElementById("photoIn");
+  function doFrame() {
+    var box = root.classList.contains("fx") ? document.getElementById("stage") : photo;
+    Invite.frame(img, box, function (W) { return W / 2; }, function (W, H) { return H / 2; });
+  }
+
+  /* emblem: draw the strokes when seen */
+  var emblemParts = document.querySelectorAll("#emblem line, #emblem circle");
+  emblemParts.forEach(function (el) {
+    var len = el.getTotalLength ? el.getTotalLength() : 160;
+    el.style.strokeDasharray = len; el.style.strokeDashoffset = RM ? 0 : len;
+    el.style.transition = "stroke-dashoffset 1.6s cubic-bezier(.45,.05,.3,1)";
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (e.target.id === "emblem") {
+        emblemParts.forEach(function (el, i) { el.style.transitionDelay = (i < 2 ? i * .35 : .7 + (i - 2) * .5) + "s"; el.style.strokeDashoffset = 0; });
+      } else e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll(".reveal, #emblem").forEach(function (el) { io.observe(el); });
+
+  if (!window.gsap || !window.ScrollTrigger || !root.classList.contains("fx")) {
+    root.classList.remove("fx");
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+    doFrame();
+    window.addEventListener("resize", doFrame);
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  doFrame();
+
+  var groomLn = gsap.utils.toArray("#groom .ln"), brideLn = gsap.utils.toArray("#bride .ln");
+  var wide = matchMedia("(min-width:900px)");
+  var tl, st;
+
+  function build() {
+    if (tl) { tl.scrollTrigger.kill(); tl.kill(); gsap.set(["#groom", "#bride", ".seam", ".seam-line", ".pill", "#photoIn", "#title", groomLn, brideLn, ".cue"], { clearProps: "all" }); }
+    var side = wide.matches;
+    tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: "#stage", start: "top top", end: "+=360%", pin: true, scrub: 1, anticipatePin: 1 }
+    });
+    gsap.set("#photoIn", { scale: 1.08, transformOrigin: "50% 50%" });
+    // 1 · the groom's family
+    tl.to(".cue", { opacity: 0, duration: .3 }, 0)
+      .fromTo(groomLn, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, stagger: .22, ease: "power1.out" }, .1)
+    // 2 · the bride's family answers; the groom's stays, slightly dimmed
+      .to(groomLn, { opacity: .7, duration: .4 }, 1.35)
+      .fromTo(brideLn, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, stagger: .22, ease: "power1.out" }, 1.35)
+      .to({}, { duration: .5 })
+    // 3 · the meeting: doors part from the gold line
+      .addLabel("meet")
+      .to([groomLn, brideLn], { opacity: 0, duration: .35, stagger: .03 }, "meet")
+      .to(".pill", { opacity: 0, scale: .92, duration: .3 }, "meet")
+      .to("#groom", side ? { xPercent: -100, duration: 1.3, ease: "power2.inOut" } : { yPercent: -100, duration: 1.3, ease: "power2.inOut" }, "meet+=.15")
+      .to("#bride", side ? { xPercent: 100, duration: 1.3, ease: "power2.inOut" } : { yPercent: 100, duration: 1.3, ease: "power2.inOut" }, "meet+=.15")
+      .to(".seam-line", side ? { scaleY: 1.6, opacity: 0, duration: 1 } : { scaleX: 1.6, opacity: 0, duration: 1 }, "meet+=.15")
+      .to("#photoIn", { scale: 1, duration: 1.5, ease: "power2.out" }, "meet+=.15")
+    // 4 · their names, above the hands
+      .fromTo("#title", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: "power1.out" }, "meet+=1.25")
+      .to({}, { duration: .7 });
+  }
+  build();
+  wide.addEventListener ? wide.addEventListener("change", build) : wide.addListener(build);
+
+  /* auto-advance: with no input for 4s, walk through the story and stop at the meeting */
+  var auto = true;
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (e) {
+    window.addEventListener(e, function () { auto = false; }, { passive: true, once: true });
+  });
+  function glide(to, dur, done) {
+    var from = window.scrollY, t0 = performance.now();
+    (function f(now) {
+      if (!auto) return;
+      var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      window.scrollTo(0, from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(f); else if (done) done();
+    })(t0);
+  }
+  var marks = [1.3, 2.6, 4.95]; // timeline positions to rest on
+  function stepAuto(i) {
+    if (!auto || i >= marks.length) return;
+    var s = tl.scrollTrigger, y = s.start + (s.end - s.start) * (marks[i] / tl.duration());
+    glide(y, i === 2 ? 3400 : 2400, function () { setTimeout(function () { stepAuto(i + 1); }, 4000); });
+  }
+  setTimeout(function () { if (auto && window.scrollY < 10) stepAuto(0); }, 4000);
+
+  var rt;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { doFrame(); ScrollTrigger.refresh(); }, 150); });
+});
+</script>
+</body>
+</html>
