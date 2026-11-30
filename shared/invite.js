@@ -90,13 +90,14 @@
       "<" + h + ' class="ev-name" id="ev-' + ev.id + (opts.suffix || "") + '">' + esc(ev.name) + "</" + h + ">" +
       '<p class="ev-when"><span class="ev-day">' + esc(ev.day + ", " + ev.date) + '</span><span class="ev-time">' + esc(ev.time) + "</span></p>" +
       '<p class="ev-venue"><span>' + esc(ev.venue[0]) + "</span><span>" + esc(ev.venue[1]) + "</span></p>" +
+      (opts.actions === false ? "" :
       '<div class="ev-actions">' +
       '<a class="btn" href="' + esc(ev.map) + '" target="_blank" rel="noopener">' + ICON.pin + "<span>Directions</span></a>" +
       '<div class="cal"><button class="btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + menuId + '">' + ICON.cal + "<span>Add to calendar</span></button>" +
       '<div class="cal-menu" id="' + menuId + '" hidden>' +
       '<a href="' + esc(ev.gcal) + '" target="_blank" rel="noopener">Google Calendar</a>' +
       '<button type="button" data-ics>Apple Calendar (.ics)<small>Adds both events</small></button>' +
-      "</div></div></div>" +
+      "</div></div></div>") +
       (opts.after || "") +
       "</" + tag + ">"
     );

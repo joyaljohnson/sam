@@ -98,11 +98,8 @@ body{background:var(--cream)}
 .ev-when{margin-top:.6rem;font-size:1.08rem;color:var(--umber)}
 .ev-time{font-style:italic;color:var(--shadow)}
 .ev-venue{margin-top:.55rem;font-size:1.08rem;line-height:1.4;color:var(--shadow)}
-.sec.r .ev-actions{justify-content:flex-end}
 .btn{color:var(--umber);border-color:rgba(126,96,41,.55)}
 .btn:hover{background:rgba(201,162,83,.16)}
-.ev .btn{padding:0 .75rem;font-size:.66rem;letter-spacing:.1em;white-space:nowrap}
-.ev-actions{gap:.5rem}
 
 /* knot finale */
 .knot-wrap{position:relative;width:150px;height:120px;margin:0 auto}
@@ -213,7 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
   ["ev0", "ev1"].forEach(function (id, i) {
     var ev = D.events[i];
     document.getElementById(id).innerHTML = Invite.eventCard(ev, {
-      cls: "rv", heading: "h2",
+      cls: "rv", heading: "h2", actions: false,
       before: '<svg class="sew" aria-hidden="true"><defs><mask id="sm' + i + '"><rect class="sm" fill="none" stroke="#fff" stroke-width="5"/></mask></defs><rect class="sr" mask="url(#sm' + i + ')"/></svg>' +
               '<p class="ev-label">' + (i ? "Then, together" : "First, before God") + "</p>"
     });
