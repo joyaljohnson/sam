@@ -67,9 +67,7 @@
 
   var ICON = {
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>',
-    cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
-    soundOff: '<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
-    soundOn: '<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>'
+    cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>'
   };
 
   function esc(s) {
@@ -206,46 +204,31 @@
       "</div>";
   }
 
-  /* ---------- Optional background music (off by default) ---------- */
-  function music(opts) {
-    opts = opts || {};
-    var btn = opts.button;
-    if (!btn) {
-      btn = document.createElement("button");
-      btn.className = "music";
-      btn.type = "button";
-      btn.innerHTML = ICON.soundOff + ICON.soundOn;
-      document.body.appendChild(btn);
-    }
-    btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", "Play background music");
-    if (!opts.keepVisible) btn.hidden = true;
-    var audio = null, ok = false;
-    // Only reveal the toggle if the file actually exists
-    try {
-      fetch(INVITE.music, { method: "HEAD" }).then(function (r) {
-        if (r.ok) { ok = true; btn.hidden = false; }
-      }).catch(function () {});
-    } catch (e) {}
-    btn.addEventListener("click", function () {
-      if (!ok) return;
+  /* ---------- Background music ---------- */
+  /* No button: phones only allow sound after a tap, so the song starts on the
+     guest's first tap or key press and loops. Volume is left to the phone. It
+     pauses while the page is in the background and resumes when they return. */
+  function music() {
+    var audio = null, started = false, resume = false;
+    var evs = ["pointerdown", "touchend", "click", "keydown"];
+    function start() {
+      if (started) return;
       if (!audio) {
         audio = new Audio(INVITE.music);
         audio.loop = true;
-        audio.volume = 0.55;
-        audio.addEventListener("error", function () { btn.hidden = true; });
+        audio.addEventListener("error", stop);
       }
-      var on = btn.getAttribute("aria-pressed") !== "true";
-      if (on) audio.play().catch(function () { on = false; sync(); });
-      else audio.pause();
-      sync();
-      function sync() {
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-        btn.setAttribute("aria-label", on ? "Mute background music" : "Play background music");
-      }
-      if (opts.onToggle) opts.onToggle(on);
+      var p = audio.play();
+      if (p && p.then) p.then(ok, function () {}); else ok();
+    }
+    function ok() { started = true; stop(); }
+    function stop() { evs.forEach(function (e) { window.removeEventListener(e, start, true); }); }
+    evs.forEach(function (e) { window.addEventListener(e, start, { capture: true, passive: true }); });
+    document.addEventListener("visibilitychange", function () {
+      if (!audio || !started) return;
+      if (document.hidden) { resume = !audio.paused; audio.pause(); }
+      else if (resume) audio.play().catch(function () {});
     });
-    return btn;
   }
 
   /* ---------- Grain overlay ---------- */

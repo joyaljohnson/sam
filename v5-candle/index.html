@@ -60,7 +60,7 @@ body{background:#0B0805}
 @keyframes cue{0%{transform:translateY(-18px)}100%{transform:translateY(46px)}}
 .docked-in .cue{opacity:1}
 
-/* ---------- The candle (a real button: lights, then becomes the music toggle) ---------- */
+/* ---------- The candle (a real button: tap to light; then it docks as decoration) ---------- */
 .candle-btn{position:fixed;left:0;top:0;z-index:9001;width:70px;height:236px;padding:0;margin:0;border:0;background:none;cursor:pointer;
   transform-origin:0 0;-webkit-tap-highlight-color:transparent}
 .candle-btn::before{content:"";position:absolute;left:-42px;right:-42px;top:-30px;bottom:0}
@@ -257,6 +257,7 @@ body{background:#0B0805}
   Invite.wire(document);
   Invite.countdown(document.getElementById("cd"));
   Invite.grain();
+  Invite.music();
 
   /* ---------- geometry ---------- */
   var fr;
@@ -376,8 +377,8 @@ body{background:#0B0805}
   }
   function afterDock() {
     html.classList.remove("locked"); html.classList.add("docked-in");
-    candle.setAttribute("aria-label", "Play background music");
-    Invite.music({ button: candle, keepVisible: true });
+    // once docked it is just a lit candle in the corner, not a control
+    candle.tabIndex = -1; candle.setAttribute("aria-hidden", "true"); candle.style.pointerEvents = "none";
   }
 
   /* ---------- light it ---------- */

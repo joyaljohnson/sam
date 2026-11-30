@@ -10,12 +10,13 @@ shared/
   og.jpg            ← 1200×630 WhatsApp preview, cropped around the hands
   invite.js         ← all wording, event details, map + Google Calendar links,
                       .ics generator (both events, Asia/Kolkata), countdown,
-                      music toggle, film grain, photo framing helper
+                      background music, film grain, photo framing helper
   base.css          ← colour tokens, desktop column, buttons, calendar menu
   fonts.css         ← Cormorant Garamond, Cormorant SC, Jost (Google Fonts)
   fonts-hand.css    ← Homemade Apple, Caveat, Special Elite (v2 only)
-  music.mp3         ← background song (Agam, "Walk of the Bride"), off until
-                      a guest taps the toggle; delete it to hide the toggle
+  music.mp3         ← background song (Agam, "Walk of the Bride"); no button —
+                      it starts on the guest's first tap (phones block sound
+                      before that) and loops; volume is left to the phone
 v1-dappled/  v2-darkroom/  v3-families/  v4-thread/  v5-candle/
 ```
 

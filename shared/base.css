@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
    Shared foundation: tokens, desktop column, grain, buttons,
-   calendar menu, music toggle. Each version layers its own look.
+   calendar menu. Each version layers its own look.
 ------------------------------------------------------------------- */
 :root{
   --honey:#C9A253; --oat:#E8DCC4; --cream:#F5EFE4;
@@ -95,24 +95,6 @@ h1,h2,h3{margin:0;font-weight:400}
 .cal-menu small{font-size:.7rem;opacity:.65;letter-spacing:.06em}
 .cal-menu a:hover,.cal-menu button:hover,.cal-menu a:focus-visible,.cal-menu button:focus-visible{background:rgba(201,162,83,.16)}
 .cal.up .cal-menu{top:auto;bottom:calc(100% + 6px)}
-
-/* ---------- Music toggle ---------- */
-.music{
-  position:fixed;z-index:9000;
-  right:calc(var(--col-left) + 16px + env(safe-area-inset-right));
-  bottom:calc(16px + env(safe-area-inset-bottom));
-  width:44px;height:44px;border-radius:50%;
-  display:grid;place-items:center;cursor:pointer;
-  color:var(--oat);background:rgba(26,18,11,.55);
-  border:1px solid rgba(201,162,83,.45);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  transition:opacity .4s ease, background-color .25s ease;
-}
-.music[hidden]{display:none}
-.music svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.music .on{display:none}
-.music[aria-pressed="true"] .on{display:block}
-.music[aria-pressed="true"] .off{display:none}
 
 @media (prefers-reduced-motion:reduce){
   .grain{animation:none}
