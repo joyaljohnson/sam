@@ -386,11 +386,9 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   if (RM) gsap.set(".golden", { opacity: 0 });
 
-  /* ---- auto-advance: if nobody touches the screen, dawn breaks on its own ---- */
-  var auto = true;
-  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (e) {
-    window.addEventListener(e, function () { auto = false; }, { passive: true, once: true });
-  });
+  /* ---- auto-advance: after the first tap, dawn breaks on its own ---- */
+  // waits for the first tap (which also starts the music); any later touch hands control back
+  var auto = false;
   function glide(to, dur) {
     var from = window.scrollY, t0 = performance.now();
     if (RM) { window.scrollTo(0, to); return; }
@@ -411,7 +409,16 @@ document.addEventListener("DOMContentLoaded", function () {
       nextAuto(idx === 1 ? 6000 : 7500);
     }, delay);
   }
-  nextAuto(4000);
+  Invite.tapCue();
+  Invite.onFirstTap(function () {
+    auto = true;
+    setTimeout(function () {
+      ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (e) {
+        window.addEventListener(e, function () { auto = false; }, { passive: true, once: true });
+      });
+    }, 400);
+    nextAuto(700);
+  });
 
   /* ---- keep everything aligned on rotate / resize ---- */
   var rt;

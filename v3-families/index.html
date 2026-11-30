@@ -290,11 +290,9 @@ document.addEventListener("DOMContentLoaded", function () {
   build();
   wide.addEventListener ? wide.addEventListener("change", build) : wide.addListener(build);
 
-  /* auto-advance: with no input for 4s, walk through the story and stop at the meeting */
-  var auto = true;
-  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (e) {
-    window.addEventListener(e, function () { auto = false; }, { passive: true, once: true });
-  });
+  /* auto-advance: after the first tap, walk through the story and stop at the meeting;
+     any later touch hands control back */
+  var auto = false;
   function glide(to, dur, done) {
     var from = window.scrollY, t0 = performance.now();
     (function f(now) {
@@ -310,7 +308,16 @@ document.addEventListener("DOMContentLoaded", function () {
     var s = tl.scrollTrigger, y = s.start + (s.end - s.start) * (marks[i] / tl.duration());
     glide(y, i === 2 ? 3400 : 2400, function () { setTimeout(function () { stepAuto(i + 1); }, 4000); });
   }
-  setTimeout(function () { if (auto && window.scrollY < 10) stepAuto(0); }, 4000);
+  Invite.tapCue();
+  Invite.onFirstTap(function () {
+    auto = true;
+    setTimeout(function () {
+      ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (e) {
+        window.addEventListener(e, function () { auto = false; }, { passive: true, once: true });
+      });
+    }, 400);
+    setTimeout(function () { if (auto && window.scrollY < 10) stepAuto(0); }, 700);
+  });
 
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { doFrame(); ScrollTrigger.refresh(); }, 150); });

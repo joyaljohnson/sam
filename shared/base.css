@@ -96,6 +96,14 @@ h1,h2,h3{margin:0;font-weight:400}
 .cal-menu a:hover,.cal-menu button:hover,.cal-menu a:focus-visible,.cal-menu button:focus-visible{background:rgba(201,162,83,.16)}
 .cal.up .cal-menu{top:auto;bottom:calc(100% + 6px)}
 
+/* ---------- "tap to begin" ---------- */
+.tap-cue{position:fixed;left:var(--col-left);right:var(--col-left);bottom:calc(30px + env(safe-area-inset-bottom));z-index:9000;margin:0;
+  text-align:center;pointer-events:none;font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.32em;
+  font-size:1rem;color:var(--cream);text-shadow:0 1px 10px rgba(26,18,11,.85),0 0 2px rgba(26,18,11,.6);opacity:0;transition:opacity .8s ease}
+.tap-cue.show{opacity:.9;animation:tapPulse 2.8s ease-in-out .8s infinite}
+@keyframes tapPulse{0%,100%{opacity:.9}50%{opacity:.45}}
+
 @media (prefers-reduced-motion:reduce){
   .grain{animation:none}
+  .tap-cue.show{animation:none}
 }

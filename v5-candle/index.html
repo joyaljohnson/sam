@@ -433,7 +433,7 @@ body{background:#0B0805}
 
   /* ---------- start ---------- */
   if (RM) { light(); }
-  else cancelIdle = Invite.onIdle(4000, light);
+  else Invite.onFirstTap(function () { if (!lit) light(); });   // a tap anywhere lights it; never on its own
 })();
 </script>
 </body>

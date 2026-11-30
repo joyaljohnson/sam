@@ -525,11 +525,14 @@ document.addEventListener("DOMContentLoaded", function () {
   gsap.delayedCall(2.4, function () { if (window.scrollY < 4) pull(Math.max(target(), lenAtY(fr.hy + 70))); });
   setDrawn(0);
 
-  /* ---------- slow auto-scroll that waits for the writing ---------- */
+  /* ---------- slow auto-scroll: starts on the first tap, waits for the writing ---------- */
   ["pointerdown", "keydown", "wheel", "touchstart", "touchmove"].forEach(function (e) {
     window.addEventListener(e, function () { lastInput = performance.now(); }, { passive: true });
   });
-  var V = 44, pos = window.scrollY, lastT = performance.now();
+  var V = 44, pos = window.scrollY, lastT = performance.now(), tapAt = Infinity;
+  // nothing scrolls until the guest's first tap (which also starts the music)
+  Invite.tapCue("tap to begin", 2600);
+  Invite.onFirstTap(function () { tapAt = performance.now(); lastInput = -1e9; pos = window.scrollY; });
   function cap() {
     if (cur >= seq.length) return Infinity;
     var item = seq[cur];
@@ -538,7 +541,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   (function loop(now) {
     var dt = Math.min(.25, (now - lastT) / 1000); lastT = now;
-    var max = ScrollTrigger.maxScroll(window), from = Math.max(autoStart, lastInput + 5000);
+    var max = ScrollTrigger.maxScroll(window), from = Math.max(autoStart, tapAt + 300, lastInput + 5000);
     if (now >= from) {
       if (pos < window.scrollY - 2 || pos > window.scrollY + 40) pos = window.scrollY; // reader moved
       var ramp = Math.min(1, (now - from) / 2500); ramp = ramp * ramp * (3 - 2 * ramp);

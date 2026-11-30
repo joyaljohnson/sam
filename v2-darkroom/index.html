@@ -456,7 +456,8 @@ body{background:#1c120c}
     setStage(1);
     turnBtn.querySelector(".lab").textContent = "turn over";
     turnBtn.querySelector(".arr").textContent = "→";
-    cancelIdle = Invite.onIdle(4000, develop);
+    // no tap yet → wait; the first tap on the film develops it (and starts the music)
+    cancelIdle = Invite.tapped ? Invite.onIdle(4000, develop) : null;
   }
 
   function develop() {

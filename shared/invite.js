@@ -4,6 +4,7 @@
    - Invite.eventCard(): card markup (each version styles it)
    - Invite.ics(): Apple / Outlook calendar file, both events, Asia/Kolkata
    - Invite.countdown(), Invite.music(), Invite.grain(), Invite.onIdle()
+   - Invite.onFirstTap(), Invite.tapCue(): nothing moves until the first tap
    - Invite.frame(): place the photo so the clasped hands land on a target point
 ------------------------------------------------------------------- */
 (function () {
@@ -204,6 +205,33 @@
       "</div>";
   }
 
+  /* ---------- First tap ----------
+     Nothing moves on its own and no sound plays until the guest's first tap
+     (or key press). onFirstTap(cb) runs cb then, or at once if it already
+     happened. tapCue() shows a quiet "tap to begin" until that tap. */
+  var tapped = false, tapCbs = [];
+  var TAP_EVS = ["pointerup", "touchend", "click", "keydown"];
+  function firstTap() {
+    if (tapped) return;
+    tapped = true;
+    TAP_EVS.forEach(function (e) { window.removeEventListener(e, firstTap, true); });
+    tapCbs.splice(0).forEach(function (cb) { try { cb(); } catch (err) { setTimeout(function () { throw err; }); } });
+  }
+  TAP_EVS.forEach(function (e) { window.addEventListener(e, firstTap, { capture: true, passive: true }); });
+  function onFirstTap(cb) { if (tapped) cb(); else tapCbs.push(cb); }
+  function tapCue(text, delay) {
+    if (tapped) return;
+    var c = document.createElement("p");
+    c.className = "tap-cue"; c.setAttribute("aria-hidden", "true");
+    c.textContent = text || "tap to begin";
+    document.body.appendChild(c);
+    var t = setTimeout(function () { c.classList.add("show"); }, delay == null ? 1200 : delay);
+    onFirstTap(function () {
+      clearTimeout(t); c.classList.remove("show");
+      setTimeout(function () { c.remove(); }, 900);
+    });
+  }
+
   /* ---------- Background music ---------- */
   /* No button: phones only allow sound after a tap, so the song starts on the
      guest's first tap or key press and loops. Volume is left to the phone. It
@@ -287,7 +315,8 @@
     data: INVITE, icon: ICON, esc: esc,
     eventCard: eventCard, wire: wire, ics: downloadIcs, icsText: icsText,
     countdown: countdown, countdownHTML: countdownHTML,
-    music: music, grain: grain, onIdle: onIdle,
+    music: music, grain: grain, onIdle: onIdle, onFirstTap: onFirstTap, tapCue: tapCue,
+    get tapped() { return tapped; },
     frame: frame, frameRect: frameRect,
     reducedMotion: rm
   };
