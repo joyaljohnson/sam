@@ -26,7 +26,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -R index.html README.md shared v1-dappled v2-darkroom v3-families v4-thread v5-candle _site/
+          cp -R index.html README.md admin shared v1-dappled v2-darkroom v3-families v4-thread v5-candle _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         with:

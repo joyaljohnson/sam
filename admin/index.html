@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitation controls</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2A1E14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+body{background:var(--umber)}
+.app{min-height:100svh;padding:calc(env(safe-area-inset-top) + 7svh) 24px calc(48px + env(safe-area-inset-bottom));background:var(--umber);color:var(--oat)}
+.kick{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.22em;font-size:.95rem;color:var(--honey)}
+h1{font-weight:300;font-size:clamp(2.2rem, 9vw, 2.9rem);line-height:1.05;margin:.4rem 0 .5rem;color:var(--cream)}
+.lede{opacity:.8;font-size:1.05rem;max-width:24rem;margin:0}
+section{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(201,162,83,.25)}
+h2{font-family:var(--ui);font-weight:400;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--honey);margin:0 0 .9rem}
+.help{font-family:var(--ui);font-weight:300;font-size:.82rem;line-height:1.6;opacity:.7;margin:.6rem 0 0}
+.help a{color:var(--honey)}
+.help ol{margin:.4rem 0 0;padding-left:1.1rem}
+label.f{display:block;font-family:var(--ui);font-weight:300;font-size:.8rem;letter-spacing:.06em;margin-bottom:.4rem}
+input[type=password],input[type=text]{width:100%;height:46px;padding:0 .9rem;border-radius:10px;border:1px solid rgba(201,162,83,.45);background:rgba(0,0,0,.2);color:var(--cream);font:300 .95rem var(--ui)}
+input:focus-visible,button:focus-visible,[role=switch]:focus-visible{outline:2px solid var(--honey);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px}
+.chk{display:flex;align-items:center;gap:.5rem;font-family:var(--ui);font-weight:300;font-size:.85rem;margin-top:.7rem;min-height:44px}
+.chk input{width:18px;height:18px;accent-color:var(--honey)}
+.b{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 1.3rem;border-radius:999px;border:1px solid rgba(201,162,83,.55);background:none;color:var(--honey);font:400 .72rem/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.b.primary{background:var(--honey);color:var(--umber);border-color:var(--honey);width:100%;height:52px;font-size:.8rem}
+.b:disabled{opacity:.45;cursor:default}
+.btns{display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
+.t{font-size:1.35rem;color:var(--cream);line-height:1.2}
+.s{font-family:var(--ui);font-weight:300;font-size:.82rem;opacity:.7;margin-top:.15rem}
+[role=switch]{flex:none;position:relative;width:58px;height:34px;border-radius:999px;border:1px solid rgba(201,162,83,.55);background:rgba(0,0,0,.25);cursor:pointer;padding:0}
+[role=switch]::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--oat);transition:transform .2s ease,background .2s ease}
+[role=switch][aria-checked=true]{background:var(--honey);border-color:var(--honey)}
+[role=switch][aria-checked=true]::after{transform:translateX(24px);background:var(--umber)}
+.speed{display:flex;align-items:baseline;justify-content:space-between}
+.speed output{font-size:1.9rem;color:var(--cream);font-weight:300}
+input[type=range]{width:100%;margin:.8rem 0 .2rem;accent-color:var(--honey);height:30px}
+.ends{display:flex;justify-content:space-between;font-family:var(--ui);font-weight:300;font-size:.75rem;letter-spacing:.08em;opacity:.65}
+.presets{display:flex;gap:.4rem;margin-top:.8rem}
+.presets .b{flex:1;padding:0;height:40px;font-size:.68rem}
+.presets .b[aria-pressed=true]{background:rgba(201,162,83,.18);color:var(--cream)}
+.status{min-height:1.6em;font-family:var(--ui);font-weight:300;font-size:.88rem;margin-top:.9rem;line-height:1.5}
+.status.err{color:#f0a58a}
+.status.ok{color:var(--cream)}
+.who{font-family:var(--ui);font-weight:300;font-size:.85rem}
+.who b{font-weight:400;color:var(--cream)}
+.links{margin-top:2.2rem;font-family:var(--ui);font-weight:300;font-size:.82rem;line-height:2}
+.links a{color:var(--honey);margin-right:1rem}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<main class="app">
+  <p class="kick">Samuel &amp; Christeena</p>
+  <h1>Invitation controls</h1>
+  <p class="lede">Change how the invitation moves for every guest. Saving updates the live site in about a minute.</p>
+
+  <section aria-labelledby="h-token">
+    <h2 id="h-token">GitHub token</h2>
+    <div id="tokenForm">
+      <label class="f" for="token">Paste your token</label>
+      <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <label class="chk"><input id="remember" type="checkbox" checked> Remember on this device</label>
+      <div class="btns"><button class="b" id="connect" type="button">Connect</button></div>
+      <div class="help">
+        Needs a fine-grained token that can only touch this repository:
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+          <li>Repository access: <b>Only select repositories</b> → <b>joyaljohnson/sam</b>.</li>
+          <li>Permissions → Repository → <b>Contents: Read and write</b>. Nothing else.</li>
+          <li>Set an expiry after the wedding, generate, and paste it here.</li>
+        </ol>
+        The token stays in this browser only. It is sent to api.github.com and nowhere else.
+      </div>
+    </div>
+    <div id="tokenOn" hidden>
+      <div class="row"><p class="who" id="who">Connected</p><button class="b" id="forget" type="button">Forget</button></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-scroll">
+    <h2 id="h-scroll">Auto-scroll</h2>
+    <div class="row">
+      <div><div class="t" id="scrollLabel">On</div><div class="s">After the guest's first tap, the page scrolls itself (Dappled Light, Two Families, Golden Thread).</div></div>
+      <button type="button" role="switch" id="autoScroll" aria-checked="true" aria-labelledby="h-scroll"></button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-speed">
+    <h2 id="h-speed">Writing speed</h2>
+    <div class="speed"><span class="s">How fast the letters write themselves in Golden Thread</span><output id="speedOut" for="speed">1×</output></div>
+    <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1" aria-labelledby="h-speed" aria-describedby="speedOut">
+    <div class="ends"><span>slower</span><span>faster</span></div>
+    <div class="presets" role="group" aria-label="Speed presets">
+      <button class="b" type="button" data-v="0.5">Slow</button>
+      <button class="b" type="button" data-v="1">Normal</button>
+      <button class="b" type="button" data-v="1.5">Brisk</button>
+      <button class="b" type="button" data-v="2.5">Fast</button>
+    </div>
+  </section>
+
+  <section>
+    <button class="b primary" id="save" type="button" disabled>Save to the live site</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <p class="links"><a href="../v4-thread/" target="_blank" rel="noopener">Open Golden Thread</a><a href="../" target="_blank" rel="noopener">All versions</a></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var OWNER = "joyaljohnson", REPO = "sam", BRANCH = "main", PATH = "shared/settings.json";
+  var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + PATH;
+  var KEY = "invite-admin-token";
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { autoScroll: true, writingSpeed: 1 }, saved = null, token = "";
+
+  function store(kind) { try { return window[kind]; } catch (e) { return null; } }
+  function loadToken() {
+    var l = store("localStorage"), s = store("sessionStorage");
+    try { return (l && l.getItem(KEY)) || (s && s.getItem(KEY)) || ""; } catch (e) { return ""; }
+  }
+  function keepToken(t, remember) {
+    var l = store("localStorage"), s = store("sessionStorage");
+    try { l && l.removeItem(KEY); s && s.removeItem(KEY); if (t) (remember ? l : s).setItem(KEY, t); } catch (e) {}
+  }
+
+  function say(msg, kind) { var el = $("status"); el.textContent = msg; el.className = "status" + (kind ? " " + kind : ""); }
+
+  function render() {
+    var sw = $("autoScroll");
+    sw.setAttribute("aria-checked", state.autoScroll ? "true" : "false");
+    $("scrollLabel").textContent = state.autoScroll ? "On" : "Off";
+    $("speed").value = state.writingSpeed;
+    $("speedOut").textContent = fmt(state.writingSpeed);
+    document.querySelectorAll(".presets .b").forEach(function (b) {
+      b.setAttribute("aria-pressed", +b.dataset.v === state.writingSpeed ? "true" : "false");
+    });
+    var dirty = !saved || saved.autoScroll !== state.autoScroll || saved.writingSpeed !== state.writingSpeed;
+    $("save").disabled = !token || !dirty;
+    $("save").textContent = !token ? "Connect a token to save" : dirty ? "Save to the live site" : "Saved";
+  }
+  function fmt(v) { return (Math.round(v * 100) / 100) + "×"; }
+  function clean(j) {
+    var w = +j.writingSpeed;
+    return { autoScroll: j.autoScroll !== false, writingSpeed: w > 0 ? Math.min(3, Math.max(.25, w)) : 1 };
+  }
+
+  function gh(method, body) {
+    return fetch(API + (method === "GET" ? "?ref=" + BRANCH + "&t=" + Date.now() : ""), {
+      method: method, cache: "no-store",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.message || r.statusText); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+  }
+  function why(e) {
+    if (e.status === 401) return "GitHub didn't accept that token. It may be mistyped or expired.";
+    if (e.status === 403 || e.status === 404) return "This token can't reach " + OWNER + "/" + REPO + ". Give it access to that repository with Contents: Read and write.";
+    if (e.status === 409 || e.status === 422) return "The file changed while saving. Try again.";
+    return "Couldn't reach GitHub (" + (e.message || "network error") + ").";
+  }
+  function decode(b64) { return decodeURIComponent(escape(atob(b64.replace(/\s/g, "")))); }
+  function encode(txt) { return btoa(unescape(encodeURIComponent(txt))); }
+
+  function connect(t, remember, quiet) {
+    token = t;
+    if (!quiet) say("Checking the token…");
+    return gh("GET").then(function (j) {
+      keepToken(t, remember);
+      saved = clean(JSON.parse(decode(j.content)));
+      state = { autoScroll: saved.autoScroll, writingSpeed: saved.writingSpeed };
+      $("tokenForm").hidden = true; $("tokenOn").hidden = false;
+      $("who").innerHTML = "Connected to <b>" + OWNER + "/" + REPO + "</b>";
+      $("token").value = "";
+      say(quiet ? "" : "Connected. These are the live settings.", quiet ? "" : "ok");
+      render();
+    }, function (e) {
+      token = ""; render();
+      if (quiet) { keepToken("", false); say(why(e), "err"); return; }
+      say(why(e), "err");
+    });
+  }
+
+  function save() {
+    var want = { autoScroll: state.autoScroll, writingSpeed: state.writingSpeed };
+    var text = JSON.stringify(want, null, 2) + "\n";
+    $("save").disabled = true; say("Saving…");
+    function attempt(retry) {
+      return gh("GET").then(function (cur) {
+        return gh("PUT", {
+          message: "Invitation settings: auto-scroll " + (want.autoScroll ? "on" : "off") + ", writing speed " + fmt(want.writingSpeed),
+          content: encode(text), sha: cur.sha, branch: BRANCH
+        });
+      }).catch(function (e) { if (retry && (e.status === 409 || e.status === 422)) return attempt(false); throw e; });
+    }
+    attempt(true).then(function () {
+      saved = want; render();
+      say("Saved. The live site is rebuilding, usually about a minute…", "ok");
+      waitLive(want, Date.now());
+    }, function (e) { render(); say(why(e), "err"); });
+  }
+
+  // watch the published file until it matches what was saved
+  var watch;
+  function waitLive(want, t0) {
+    clearTimeout(watch);
+    fetch("../shared/settings.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      var live = clean(j);
+      if (live.autoScroll === want.autoScroll && live.writingSpeed === want.writingSpeed) return say("Live now. Guests opening the invitation get the new settings.", "ok");
+      throw 0;
+    }).catch(function () {
+      if (Date.now() - t0 > 5 * 60 * 1000) return say("Saved on GitHub, but the site hasn't updated yet. Check the Actions tab on GitHub.", "err");
+      watch = setTimeout(function () { waitLive(want, t0); }, 6000);
+    });
+  }
+
+  // controls
+  $("autoScroll").addEventListener("click", function () { state.autoScroll = !state.autoScroll; render(); });
+  $("speed").addEventListener("input", function () { state.writingSpeed = +this.value; render(); });
+  document.querySelectorAll(".presets .b").forEach(function (b) {
+    b.addEventListener("click", function () { state.writingSpeed = +b.dataset.v; render(); });
+  });
+  $("connect").addEventListener("click", function () {
+    var t = $("token").value.trim();
+    if (!t) { say("Paste a token first.", "err"); $("token").focus(); return; }
+    connect(t, $("remember").checked);
+  });
+  $("token").addEventListener("keydown", function (e) { if (e.key === "Enter") $("connect").click(); });
+  $("forget").addEventListener("click", function () {
+    keepToken("", false); token = ""; saved = saved || null;
+    $("tokenForm").hidden = false; $("tokenOn").hidden = true;
+    say("Token removed from this device."); render();
+  });
+  $("save").addEventListener("click", save);
+
+  // show the live values straight away, even before connecting
+  fetch("../shared/settings.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (token) return;
+    saved = clean(j); state = { autoScroll: saved.autoScroll, writingSpeed: saved.writingSpeed }; render();
+  }).catch(function () {});
+
+  var t = loadToken();
+  if (t) connect(t, !!(store("localStorage") && store("localStorage").getItem(KEY)), true);
+  render();
+})();
+</script>
+</body>
+</html>

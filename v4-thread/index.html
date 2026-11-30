@@ -450,7 +450,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var back = 0;
     for (var i = cur + 1; i < seq.length; i++) if (seq[i].el.dataset.reached) back++;
     var user = performance.now() - lastInput < 5000;
-    return back >= 3 || (user && back >= 1) ? .25 : 1;
+    // writingSpeed from settings.json (set on /admin): 2 = twice as fast
+    return (back >= 3 || (user && back >= 1) ? .25 : 1) / Invite.settings.writingSpeed;
   }
   function revealText(el, done) {
     var chs = Array.prototype.slice.call(el.querySelectorAll(".ch"));
@@ -542,7 +543,7 @@ document.addEventListener("DOMContentLoaded", function () {
   (function loop(now) {
     var dt = Math.min(.25, (now - lastT) / 1000); lastT = now;
     var max = ScrollTrigger.maxScroll(window), from = Math.max(autoStart, tapAt + 300, lastInput + 5000);
-    if (now >= from) {
+    if (now >= from && Invite.settings.autoScroll) {   // auto-scroll can be switched off on /admin
       if (pos < window.scrollY - 2 || pos > window.scrollY + 40) pos = window.scrollY; // reader moved
       var ramp = Math.min(1, (now - from) / 2500); ramp = ramp * ramp * (3 - 2 * ramp);
       var room = Math.min(cap(), max) - pos;

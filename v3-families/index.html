@@ -309,7 +309,8 @@ document.addEventListener("DOMContentLoaded", function () {
     glide(y, i === 2 ? 3400 : 2400, function () { setTimeout(function () { stepAuto(i + 1); }, 4000); });
   }
   Invite.tapCue();
-  Invite.onFirstTap(function () {
+  Invite.onFirstTap(function () { Invite.settingsReady.then(function (s) {
+    if (!s.autoScroll) return;   // auto-scroll can be switched off on /admin
     auto = true;
     setTimeout(function () {
       ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (e) {
@@ -317,7 +318,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }, 400);
     setTimeout(function () { if (auto && window.scrollY < 10) stepAuto(0); }, 700);
-  });
+  }); });
 
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { doFrame(); ScrollTrigger.refresh(); }, 150); });

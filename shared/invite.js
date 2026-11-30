@@ -5,6 +5,8 @@
    - Invite.ics(): Apple / Outlook calendar file, both events, Asia/Kolkata
    - Invite.countdown(), Invite.music(), Invite.grain(), Invite.onIdle()
    - Invite.onFirstTap(), Invite.tapCue(): nothing moves until the first tap
+   - Invite.settings: auto-scroll on/off + writing speed, from settings.json
+     (edited on the /admin page)
    - Invite.frame(): place the photo so the clasped hands land on a target point
 ------------------------------------------------------------------- */
 (function () {
@@ -205,6 +207,24 @@
       "</div>";
   }
 
+  /* ---------- Live settings ----------
+     settings.json is edited from the /admin page (it commits through the
+     GitHub API, and Pages redeploys in about a minute). Each page fetches it
+     fresh on load; until it arrives, or if it fails, the defaults below apply.
+     The object is updated in place, so code that reads it each time it needs a
+     value picks up the change.
+       autoScroll   – false: nothing scrolls on its own (the guest scrolls)
+       writingSpeed – 1 is normal; 2 writes twice as fast, 0.5 half as fast */
+  var settings = { autoScroll: true, writingSpeed: 1 };
+  var settingsReady = (window.fetch ? fetch(BASE + "settings.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) {
+      if (typeof j.autoScroll === "boolean") settings.autoScroll = j.autoScroll;
+      var w = +j.writingSpeed;
+      if (w > 0) settings.writingSpeed = Math.min(4, Math.max(.25, w));
+    })
+    .catch(function () {}) : Promise.resolve()).then(function () { return settings; });
+
   /* ---------- First tap ----------
      Nothing moves on its own and no sound plays until the guest's first tap
      (or key press). onFirstTap(cb) runs cb then, or at once if it already
@@ -317,6 +337,7 @@
     countdown: countdown, countdownHTML: countdownHTML,
     music: music, grain: grain, onIdle: onIdle, onFirstTap: onFirstTap, tapCue: tapCue,
     get tapped() { return tapped; },
+    settings: settings, settingsReady: settingsReady,
     frame: frame, frameRect: frameRect,
     reducedMotion: rm
   };

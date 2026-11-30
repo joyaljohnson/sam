@@ -17,6 +17,9 @@ shared/
   music.mp3         ← background song (Agam, "Walk of the Bride"); no button —
                       it starts on the guest's first tap (phones block sound
                       before that) and loops; volume is left to the phone
+  settings.json     ← live controls: autoScroll (true/false) and writingSpeed
+                      (1 = normal, 2 = twice as fast); edited from /admin
+admin/              ← controls page (not linked anywhere, noindex)
 v1-dappled/  v2-darkroom/  v3-families/  v4-thread/  v5-candle/
 ```
 
@@ -42,6 +45,29 @@ sips -c 630 1200 --cropOffset 1065 0 shared/hero.jpg --out shared/og.jpg
 
 (1200×630 window starting 1065px down and flush left, which centres it on
 the clasped hands.)
+
+## Controls page (/admin)
+
+https://joyaljohnson.github.io/sam/admin/ switches auto-scroll on or off
+(Dappled Light, Two Families, Golden Thread) and sets how fast Golden Thread
+writes its letters. It has no server of its own: it saves by committing
+`shared/settings.json` to `main` through the GitHub API, using a token you
+paste on the page. That push redeploys Pages, and the change is live for
+every guest in about a minute. The page tells you when it's live.
+
+The token:
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.
+2. Repository access: only `joyaljohnson/sam`.
+3. Permissions → Repository → Contents: Read and write. Nothing else.
+4. Expiry: after the wedding.
+
+The token is kept only in that browser (tick "Remember on this device" or
+not), and is sent only to api.github.com. Anyone without a token can open the
+page but can't save.
+
+Because the page commits to `main`, run `git pull` before pushing local
+changes.
 
 ## Preview locally
 
