@@ -70,6 +70,15 @@ body{background:var(--cream)}
 .sec.l{padding:0 22px 0 calc(var(--gutter-w) + 16px);text-align:left}
 .sec.r{padding:0 calc(var(--gutter-w) + 16px) 0 22px;text-align:right}
 .sec.c{padding:0 24px;text-align:center}
+/* letter-by-letter text */
+.fx .tx:not([data-split]){opacity:0}
+.w{white-space:nowrap}
+.ev .w,.ev .ch{display:inline}
+.fx .ch{opacity:0}
+.fx .ch.on{animation:chIn .9s ease-out forwards}
+@keyframes chIn{0%{opacity:0;text-shadow:0 0 12px rgba(233,201,122,1)}35%{opacity:1;text-shadow:0 0 9px rgba(233,201,122,.85)}100%{opacity:1;text-shadow:0 0 0 rgba(233,201,122,0)}}
+.fx .sf{opacity:0;transform:translateY(10px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+.fx .sf.on{opacity:1;transform:none}
 .fx .sec .rv{opacity:0;transform:translateY(16px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1)}
 .fx .sec.in .rv{opacity:1;transform:none}
 .fx .sec.in .rv:nth-child(2){transition-delay:.12s}
@@ -127,8 +136,8 @@ body{background:var(--cream)}
     </div>
     <span class="glint" id="glint" aria-hidden="true"></span>
     <div class="hero-top">
-      <h1 class="h-names">Samuel <span class="amp">&amp;</span> Christeena</h1>
-      <p class="h-date">10 · 01 · 2027</p>
+      <h1 class="h-names tx">Samuel <span class="amp">&amp;</span> Christeena</h1>
+      <p class="h-date tx">10 · 01 · 2027</p>
     </div>
   </header>
 
@@ -147,24 +156,24 @@ body{background:var(--cream)}
 
   <main class="content" id="content">
     <section class="sec l" data-mark="loop" aria-label="Invitation">
-      <p class="rv kick">With the blessings of God Almighty</p>
-      <p class="rv hosts">Mr. Jose Michael <span class="amp">&amp;</span><br>Mrs. Delna Jose</p>
-      <p class="rv addr">Erakathu House, Bangalore</p>
-      <p class="rv inv">request the pleasure of your presence at the marriage of their son</p>
+      <p class="tx kick">With the blessings of God Almighty</p>
+      <p class="tx hosts">Mr. Jose Michael <span class="amp">&amp;</span><br>Mrs. Delna Jose</p>
+      <p class="tx addr">Erakathu House, Bangalore</p>
+      <p class="tx inv">request the pleasure of your presence at the marriage of their son</p>
     </section>
 
     <section class="sec r" data-mark="loop" aria-label="Groom">
-      <h2 class="rv nm">Samuel Jose</h2>
+      <h2 class="tx nm">Samuel Jose</h2>
     </section>
 
     <section class="sec l sec-with" data-mark="stitch" aria-label="with">
-      <p class="rv with">with</p>
+      <p class="tx with">with</p>
     </section>
 
     <section class="sec r" data-mark="loop" aria-label="Bride">
-      <p class="rv nm">Christeena Chacko</p>
-      <p class="rv parents">d/o Mr. Chacko C V &amp; Mrs.&nbsp;Beena&nbsp;Chacko</p>
-      <p class="rv addr">Chirackal Manavalan House, Ayroor&nbsp;P&nbsp;O</p>
+      <p class="tx nm">Christeena Chacko</p>
+      <p class="tx parents">d/o Mr. Chacko C V &amp; Mrs.&nbsp;Beena&nbsp;Chacko</p>
+      <p class="tx addr">Chirackal Manavalan House, Ayroor&nbsp;P&nbsp;O</p>
     </section>
 
     <section class="sec l" data-mark="loop" id="ev0" aria-label="Holy Matrimony"></section>
@@ -187,11 +196,11 @@ body{background:var(--cream)}
           </g>
         </svg>
       </div>
-      <p class="rv date">10 · 01 · 2027</p>
-      <p class="rv date-sub">Sunday, Bengaluru</p>
-      <div class="rv" id="cd"></div>
-      <div class="rv knot-actions" id="knotActions"></div>
-      <p class="rv footer">With love, the Jose family</p>
+      <p class="tx date">10 · 01 · 2027</p>
+      <p class="tx date-sub">Sunday, Bengaluru</p>
+      <div class="sf" id="cd"></div>
+      <div class="sf knot-actions" id="knotActions"></div>
+      <p class="tx footer">With love, the Jose family</p>
     </section>
   </main>
 </div>
@@ -392,16 +401,105 @@ document.addEventListener("DOMContentLoaded", function () {
     } else tip.style.opacity = 0;
     var tipY = len >= L ? 1e9 : (len > 0 ? path.getPointAtLength(len).y : 0);
     marks.forEach(function (m) {
-      if (tipY >= m.y && !m.el.classList.contains("in")) {
-        m.el.classList.add("in");
-        var ev = m.el.querySelector(".ev"); if (ev) setTimeout(function () { sew(ev); }, 250);
-        if (m.el.dataset.mark === "knot") setTimeout(tieKnot, 200);
-      }
+      if (tipY >= m.y && !m.el.dataset.reached) { m.el.dataset.reached = 1; pump(); }
     });
     stitchG.style.opacity = tipY >= (+stitchG.dataset.y || 0) + 4 ? 1 : 0;
   }
 
+  function startSection(el) {
+    if (el.classList.contains("in")) return;
+    el.classList.add("in");
+    var ev = el.querySelector(".ev"); if (ev) setTimeout(function () { sew(ev); }, 250);
+    if (el.dataset.mark === "knot") setTimeout(tieKnot, 200);
+  }
+
+  /* ---------- letter-by-letter: section → line → word → letter ---------- */
+  var SPEED = { ch: 34, word: 60, line: 280, unit: 380, sec: 520 };
+  function split(el) {
+    if (el.dataset.split) return;
+    var label = el.textContent.replace(/\s+/g, " ").trim();
+    var vis = document.createElement("span");
+    vis.setAttribute("aria-hidden", "true");
+    while (el.firstChild) vis.appendChild(el.firstChild);
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.nodeValue.split(/([ \t\n\r]+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^[ \t\n\r]+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement("span"); w.className = "w";
+            for (var i = 0; i < part.length; i++) {
+              var c = document.createElement("span"); c.className = "ch"; c.textContent = part[i]; w.appendChild(c);
+            }
+            frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+      });
+    })(vis);
+    el.appendChild(vis);
+    var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = label;
+    el.appendChild(sr);
+    el.dataset.split = 1;
+  }
+
+  var seq = null, cur = 0, busy = false, frontierY = 0, lastInput = -1e9, autoStart = Infinity;
+  function docY(el) { return el.getBoundingClientRect().top + window.scrollY; }
+  function mult() {
+    // catch up quickly if the reader has scrolled ahead of the writing
+    var back = 0;
+    for (var i = cur + 1; i < seq.length; i++) if (seq[i].el.dataset.reached) back++;
+    var user = performance.now() - lastInput < 5000;
+    return back >= 3 || (user && back >= 1) ? .25 : 1;
+  }
+  function revealText(el, done) {
+    var chs = Array.prototype.slice.call(el.querySelectorAll(".ch"));
+    var pace = el.matches(".nm,.h-names") ? 1.9 : el.matches(".kick,.addr,.date-sub,.h-date,.ev-label") ? .8 : 1;
+    var i = 0, lastTop = null, lastWord = null, due = performance.now();
+    // time-based clock: if timers run late, catch up instead of drifting slower
+    (function next() {
+      var now = performance.now();
+      while (i < chs.length) {
+        var c = chs[i], top = Math.round(docY(c)), w = c.parentNode;
+        var newLine = lastTop === null || Math.abs(top - lastTop) > 6;
+        if (lastTop !== null && !c._d) { c._d = 1; due += (newLine ? SPEED.line : (w !== lastWord ? SPEED.word : 0)) * mult(); }
+        if (due > now) break;
+        if (newLine) frontierY = top;
+        c.classList.add("on");
+        lastTop = top; lastWord = w; i++;
+        due += SPEED.ch * pace * mult();
+      }
+      if (i >= chs.length) return setTimeout(done, Math.max(0, due - now));
+      setTimeout(next, Math.max(0, due - now));
+    })();
+  }
+  function revealUnits(units, i, done) {
+    if (i >= units.length) return done();
+    var u = units[i];
+    function nxt() { setTimeout(function () { revealUnits(units, i + 1, done); }, SPEED.unit * mult()); }
+    if (u.classList.contains("sf")) { frontierY = docY(u); u.classList.add("on"); nxt(); }
+    else revealText(u, nxt);
+  }
+  function pump() {
+    if (!FX || !seq || busy || cur >= seq.length) return;
+    var item = seq[cur];
+    if (!item.hero && !item.el.dataset.reached) return;
+    busy = true;
+    if (!item.hero) startSection(item.el);
+    revealUnits(item.units, 0, function () {
+      if (item.hero) autoStart = performance.now() + 700;
+      setTimeout(function () { cur++; busy = false; pump(); }, SPEED.sec * mult());
+    });
+  }
+
   /* ---------- run ---------- */
+  if (FX) {
+    document.querySelectorAll(".ev .ev-label, .ev .ev-name, .ev .ev-when, .ev .ev-venue").forEach(function (e) { e.classList.add("tx"); });
+    document.querySelectorAll(".tx").forEach(split);
+    seq = [{ el: hero, hero: true, units: Array.prototype.slice.call(hero.querySelectorAll(".tx")) }].concat(
+      secs.map(function (s) { return { el: s, units: Array.prototype.slice.call(s.querySelectorAll(".tx, .sf")) }; }));
+  }
   build();
 
   if (!FX) {
@@ -428,27 +526,32 @@ document.addEventListener("DOMContentLoaded", function () {
   gsap.delayedCall(2.4, function () { if (window.scrollY < 4) pull(Math.max(target(), lenAtY(fr.hy + 70))); });
   setDrawn(0);
 
-  /* auto-advance after 4s without input: follow the thread section by section */
-  var auto = true;
-  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (e) {
-    window.addEventListener(e, function () { auto = false; }, { passive: true, once: true });
+  /* ---------- slow auto-scroll that waits for the writing ---------- */
+  ["pointerdown", "keydown", "wheel", "touchstart", "touchmove"].forEach(function (e) {
+    window.addEventListener(e, function () { lastInput = performance.now(); }, { passive: true });
   });
-  function glide(to, dur, done) {
-    var from = window.scrollY, t0 = performance.now();
-    (function f(now) {
-      if (!auto) return;
-      var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      window.scrollTo(0, from + (to - from) * e);
-      if (k < 1) requestAnimationFrame(f); else if (done) done();
-    })(t0);
+  var V = 44, pos = window.scrollY, lastT = performance.now();
+  function cap() {
+    if (cur >= seq.length) return Infinity;
+    var item = seq[cur];
+    var f = busy ? frontierY : docY(item.units.length ? item.units[0] : item.el);
+    return f - window.innerHeight * .42;   // the line being written sits a little above centre
   }
-  var stops = [0, 1, 3, 4, 5, 6];
-  function step(i) {
-    if (!auto || i >= stops.length) return;
-    var sec = secs[stops[i]], y = sec.getBoundingClientRect().top + window.scrollY - window.innerHeight * .28;
-    glide(Math.min(y, ScrollTrigger.maxScroll(window)), 2600, function () { setTimeout(function () { step(i + 1); }, 4000); });
-  }
-  setTimeout(function () { if (auto && window.scrollY < 10) step(0); }, 4000);
+  (function loop(now) {
+    var dt = Math.min(.25, (now - lastT) / 1000); lastT = now;
+    var max = ScrollTrigger.maxScroll(window), from = Math.max(autoStart, lastInput + 5000);
+    if (now >= from) {
+      if (pos < window.scrollY - 2 || pos > window.scrollY + 40) pos = window.scrollY; // reader moved
+      var ramp = Math.min(1, (now - from) / 2500); ramp = ramp * ramp * (3 - 2 * ramp);
+      var room = Math.min(cap(), max) - pos;
+      if (room > .5) {
+        pos += Math.min(room, V * dt * ramp * Math.max(.2, Math.min(1, room / 140)));
+        window.scrollTo(0, pos); pull(target());
+      }
+    }
+    if (!(cur >= seq.length && window.scrollY >= max - 1)) requestAnimationFrame(loop);
+  })(lastT);
+  pump();
 
   var rt;
   function rebuild() { build(); ScrollTrigger.refresh(); setDrawn(state.len = target()); }
