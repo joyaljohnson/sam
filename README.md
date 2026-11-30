@@ -14,8 +14,8 @@ shared/
   base.css          ← colour tokens, desktop column, buttons, calendar menu
   fonts.css         ← Cormorant Garamond, Cormorant SC, Jost (Google Fonts)
   fonts-hand.css    ← Homemade Apple, Caveat, Special Elite (v2 only)
-  music.mp3         ← (optional, not included) drop a file here to show the
-                      music toggle; without it the toggle stays hidden
+  music.mp3         ← background song (Agam, "Walk of the Bride"), off until
+                      a guest taps the toggle; delete it to hide the toggle
 v1-dappled/  v2-darkroom/  v3-families/  v4-thread/  v5-candle/
 ```
 
