@@ -122,6 +122,13 @@ body{background:var(--cream)}
 .cd-lab{font-family:var(--ui);font-weight:300;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);margin-top:.45rem}
 .cd-dot{color:var(--g1);font-size:1.5rem;line-height:1.2}
 .knot-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+/* betrothal: a quiet note under the finale, not a card */
+.betro{margin:2.8rem auto 0;max-width:20rem}
+.betro-rule{width:44px;height:1px;margin:0 auto 1.1rem;background:var(--g1)}
+.betro-label{font-family:var(--sc);font-variant:small-caps;text-transform:lowercase;letter-spacing:.2em;font-size:.9rem;color:var(--gold-ink)}
+.betro-when{margin-top:.35rem;font-size:1.08rem;color:var(--umber)}
+.betro-when i{color:var(--shadow)}
+.betro-where{margin-top:.1rem;font-size:1.02rem;line-height:1.4;color:var(--shadow)}
 .footer{margin-top:3.2rem;font-style:italic;font-size:1.3rem;color:var(--shadow)}
 </style>
 </head>
@@ -199,6 +206,12 @@ body{background:var(--cream)}
       <p class="tx date-sub">Sunday, Bengaluru</p>
       <div class="sf" id="cd"></div>
       <div class="sf knot-actions" id="knotActions"></div>
+      <div class="betro" role="group" aria-label="Betrothal">
+        <div class="sf betro-rule" aria-hidden="true"></div>
+        <p class="tx betro-label">Betrothal</p>
+        <p class="tx betro-when">Saturday, 2 January 2027 · <i>4:00 PM</i></p>
+        <p class="tx betro-where">St.&nbsp;Antony’s Church, Ayroor, Ernakulam</p>
+      </div>
       <p class="tx footer">With love, the Jose family</p>
     </section>
   </main>
@@ -455,7 +468,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function revealText(el, done) {
     var chs = Array.prototype.slice.call(el.querySelectorAll(".ch"));
-    var pace = el.matches(".nm,.h-names") ? 1.9 : el.matches(".kick,.addr,.date-sub,.h-date,.ev-label") ? .8 : 1;
+    var pace = el.matches(".nm,.h-names") ? 1.9 : el.matches(".kick,.addr,.date-sub,.h-date,.ev-label,.betro-label") ? .8 : 1;
     var i = 0, lastTop = null, lastWord = null, due = performance.now();
     // time-based clock: if timers run late, catch up instead of drifting slower
     (function next() {
