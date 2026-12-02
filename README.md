@@ -4,7 +4,8 @@ Five versions of the groom's-side invitation, each in its own folder, all
 reading from one shared folder.
 
 ```
-index.html          ← compare page linking all five
+build-root.sh       ← makes the site root from v4-thread (run by the deploy)
+compare/            ← compare page linking all five
 shared/
   hero.jpg          ← the photo (untouched original)
   og.jpg            ← 1200×630 WhatsApp preview, cropped around the hands
@@ -28,7 +29,15 @@ version updates.
 
 ## Live site (GitHub Pages)
 
-Live at https://joyaljohnson.github.io/sam/ — deployed by the GitHub Actions
+Golden Thread (v4) is the final version.
+
+- https://joyaljohnson.github.io/sam/ — the invitation guests get (v4)
+- https://joyaljohnson.github.io/sam/compare/ — the five drafts side by side
+- https://joyaljohnson.github.io/sam/v4-thread/ etc. — each draft still works
+
+The root page isn't stored in the repo: the deploy copies
+`v4-thread/index.html` to the root with `build-root.sh`, so edit v4 in
+`v4-thread/` and the root follows. Deployed by the GitHub Actions
 workflow in `.github/workflows/pages.yml` on every push to `main`.
 
 Each version's `og:image` already points at
@@ -75,4 +84,6 @@ changes.
 python3 -m http.server 8742
 ```
 
-Then open `http://<this-computer's-LAN-IP>:8742/` on a phone on the same Wi-Fi.
+Then open `http://<this-computer's-LAN-IP>:8742/compare/` on a phone on the same Wi-Fi.
+To preview the root as guests see it, run `sh build-root.sh index.html` first
+(that local `index.html` is git-ignored).
